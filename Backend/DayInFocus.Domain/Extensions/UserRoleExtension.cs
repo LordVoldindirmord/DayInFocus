@@ -9,7 +9,6 @@ namespace DayInFocus.Domain.Extensions
             return role switch
             {
                 UserRole.Admin => "admin",
-                UserRole.Moderator => "moderator",
                 UserRole.User => "user",
                 _ => throw new ArgumentOutOfRangeException(nameof(role), role, "Неизвестный тип роли"),
             };
@@ -20,7 +19,6 @@ namespace DayInFocus.Domain.Extensions
             return value switch
             {
                 "admin" => UserRole.Admin,
-                "moderator" => UserRole.Moderator,
                 "user" => UserRole.User,
                 _ => throw new ArgumentOutOfRangeException(nameof(value), value, "Неизвестный тип роли"),
             };

@@ -1,6 +1,8 @@
 using DayInFocus.DAL.Context;
 using DayInFocus.DAL.Interfaces;
 using DayInFocus.DAL.Repositories;
+using DayInFocus.DAL.Seeder.Interfaces;
+using DayInFocus.DAL.Seeder.Seeders;
 using DayInFocus.Service.Auth.Implementations;
 using DayInFocus.Service.Auth.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -19,6 +21,8 @@ namespace DayInFocusAPI.Extensions
             services.AddDbContext<DayInFocusDbContext>(options => options.UseNpgsql(connectionString));
             services.AddHttpContextAccessor();
             services.AddScoped<IUserSessionRepository, UserSessionRepository>();
+            services.AddScoped<IRoleSeeder, RoleSeeder>();
+            services.AddScoped<ISeeder, Seeder>();
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<ISignInService, SignInService>();
             services.AddScoped<ICurrentUserService, CurrentUserService>();

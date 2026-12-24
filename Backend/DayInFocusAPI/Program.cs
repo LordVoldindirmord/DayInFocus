@@ -13,6 +13,8 @@ builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 
 var app = builder.Build();
 
+await app.SeedDatabaseAsync();
+
 app.UseMiddleware<RequestDiagnosticsMiddleware>();
 app.UseExceptionHandler();
 

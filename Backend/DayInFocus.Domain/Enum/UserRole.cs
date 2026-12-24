@@ -11,11 +11,6 @@ namespace DayInFocus.Domain.Enum
         Admin,
 
         /// <summary>
-        /// Модератор
-        /// </summary>
-        Moderator,
-
-        /// <summary>
         /// Обычный пользователь
         /// </summary>
         User,
