@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/DAL/">
+    <Project Path="DayInFocus.DAL/DayInFocus.DAL.csproj" />
+  </Folder>
+  <Folder Name="/Domain/">
+    <Project Path="DayInFocus.Domain/DayInFocus.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Service/">
+    <Project Path="DayInFocus.Service/DayInFocus.Service.csproj" />
+  </Folder>
+  <Project Path="DayInFocusAPI/DayInFocusAPI.csproj" />
+</Solution>
