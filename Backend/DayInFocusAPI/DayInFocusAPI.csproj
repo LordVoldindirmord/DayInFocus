@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>dayinfocus-api-local-development</UserSecretsId>
+    <UserSecretsId>DayInFocusSecrets</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
