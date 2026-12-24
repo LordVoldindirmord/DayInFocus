@@ -9,4 +9,7 @@
     <Project Path="DayInFocus.Service/DayInFocus.Service.csproj" />
   </Folder>
   <Project Path="DayInFocusAPI/DayInFocusAPI.csproj" />
+  <Project Path="../Frontend/DayInFocus.Client.esproj">
+    <Build />
+  </Project>
 </Solution>
