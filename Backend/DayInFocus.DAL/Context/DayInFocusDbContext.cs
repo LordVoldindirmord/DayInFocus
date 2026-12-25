@@ -9,6 +9,26 @@ namespace DayInFocus.DAL.Context
     {
         public DbSet<UserSessionEntity> UserSessions => Set<UserSessionEntity>();
 
+        public DbSet<UserInterestEntity> UserInterests => Set<UserInterestEntity>();
+
+        public DbSet<HabitEntity> Habits => Set<HabitEntity>();
+
+        public DbSet<HabitCompletionEntity> HabitCompletions => Set<HabitCompletionEntity>();
+
+        public DbSet<DiceRollEntity> DiceRolls => Set<DiceRollEntity>();
+
+        public DbSet<TarotCardEntity> TarotCards => Set<TarotCardEntity>();
+
+        public DbSet<TarotDrawEntity> TarotDraws => Set<TarotDrawEntity>();
+
+        public DbSet<DailyInstallationEntity> DailyInstallations => Set<DailyInstallationEntity>();
+
+        public DbSet<NewsSourceEntity> NewsSources => Set<NewsSourceEntity>();
+
+        public DbSet<NewsArticleEntity> NewsArticles => Set<NewsArticleEntity>();
+
+        public DbSet<NewsFeedbackEntity> NewsFeedback => Set<NewsFeedbackEntity>();
+
         /// <inheritdoc/>
         protected override void OnModelCreating(ModelBuilder builder)
         {

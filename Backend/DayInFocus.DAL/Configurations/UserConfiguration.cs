@@ -9,12 +9,6 @@ namespace DayInFocus.DAL.Configurations
         /// <inheritdoc/>
         public void Configure(EntityTypeBuilder<UserEntity> builder)
         {
-            builder.HasIndex(user => user.NormalizedEmail).IsUnique();
-
-            builder
-                .Property(u => u.CreatedAt)
-                .HasColumnType("timestamp with time zone")
-                .HasDefaultValueSql("now()");
         }
     }
 }
