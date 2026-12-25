@@ -1,5 +1,3 @@
-using DayInFocus.Domain.Enum;
-
 namespace DayInFocus.Domain.Entity
 {
     /// <summary>
@@ -22,17 +20,17 @@ namespace DayInFocus.Domain.Entity
         /// </summary>
         public string FeedUrl { get; set; } = null!;
 
+        // ========================= FK =========================
+
+        /// <summary>
+        /// Обязательный внешний ключ темы публикаций этой ленты.
+        /// </summary>
+        public Guid NewsTopicId { get; set; }
+
         /// <summary>
         /// Тема публикаций этой ленты.
         /// </summary>
-        public NewsTopic Topic { get; set; }
-
-        /// <summary>
-        /// Момент последнего успешного получения ленты в UTC.
-        /// </summary>
-        public DateTimeOffset? LastSuccessfulFetchAt { get; set; }
-
-        // ========================= FK =========================
+        public NewsTopic Topic { get; set; } = null!;
 
         /// <summary>
         /// Публикации из RSS-ленты источника.
