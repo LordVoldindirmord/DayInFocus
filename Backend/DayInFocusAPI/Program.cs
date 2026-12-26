@@ -1,37 +1,46 @@
 using DayInFocusAPI.ErrorHandling;
 using DayInFocusAPI.Extensions;
 using DayInFocusAPI.RateLimiting;
+using Scalar.AspNetCore;
 
-var builder = WebApplication.CreateBuilder(args);
+await WebApplication.RunWithFileLoggingAsync(
+    args,
+    BuildApplicationAsync
+);
 
-builder.Services.AddDayInFocusAuth(builder.Configuration);
-builder.Services.AddControllersWithJson();
-builder.Services.AddFrontendCors();
-builder.Services.AddOpenApi();
-builder.Services.AddProblemDetails();
-builder.Services.AddExceptionHandler<ApiExceptionHandler>();
-
-var app = builder.Build();
-
-await app.SeedDatabaseAsync();
-
-app.UseMiddleware<RequestDiagnosticsMiddleware>();
-app.UseExceptionHandler();
-
-if (app.Environment.IsDevelopment())
+static async Task<WebApplication> BuildApplicationAsync(WebApplicationBuilder builder)
 {
-    app.MapOpenApi();
+    builder.Services.AddDayInFocusOpenApi();
+    builder.Services.AddDayInFocusServices(builder.Configuration);
+    builder.Services.AddIdentity();
+    builder.Services.AddAuthorizationPolicies();
+    builder.Services.AddControllersWithJson();
+    builder.Services.AddFrontendCors();
+    builder.Services.AddProblemDetails();
+    builder.Services.AddExceptionHandler<ApiExceptionHandler>();
+
+    var app = builder.Build();
+
+    app.UseMiddleware<RequestDiagnosticsMiddleware>();
+    app.UseExceptionHandler();
+
+    if (app.Environment.IsDevelopment())
+    {
+        app.MapOpenApi();
+        app.MapScalarApiReference();
+    }
+
+    await app.SeedDatabaseAsync();
+
+    app.UseHttpsRedirection();
+    app.UseRouting();
+    app.UseCors(ServiceCollectionExtension.FRONTEND_POLICY_CORS_NAME);
+    app.UseMiddleware<AuthRateLimitMiddleware>();
+    app.UseAuthentication();
+    app.UseAuthorization();
+    app.MapControllers();
+
+    return app;
 }
-
-app.UseHttpsRedirection();
-app.UseRouting();
-app.UseCors(ServiceCollectionExtension.FRONTEND_POLICY_CORS_NAME);
-app.UseMiddleware<AuthRateLimitMiddleware>();
-app.UseAuthentication();
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();
 
 public partial class Program { }

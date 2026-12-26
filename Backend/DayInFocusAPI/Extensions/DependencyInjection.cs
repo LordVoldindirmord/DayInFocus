@@ -11,7 +11,23 @@ namespace DayInFocusAPI.Extensions
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddDayInFocusAuth(
+        public static IServiceCollection AddDayInFocusServices(
+            this IServiceCollection services,
+            IConfiguration configuration)
+        {
+            services.AddDbContext(configuration);
+            services.AddRepositories();
+            services.AddServices(configuration);
+            services.AddSeeder();
+
+            return services;
+        }
+
+        /// <summary>Зарегистрировать контекст PostgreSQL.</summary>
+        /// <param name="services">Коллекция сервисов приложения.</param>
+        /// <param name="configuration">Конфигурация со строкой подключения DefaultConnection.</param>
+        /// <exception cref="InvalidOperationException">Строка подключения отсутствует.</exception>
+        private static void AddDbContext(
             this IServiceCollection services,
             IConfiguration configuration)
         {
@@ -19,10 +35,23 @@ namespace DayInFocusAPI.Extensions
                 ?? throw new InvalidOperationException("Строка подключения DefaultConnection не настроена");
 
             services.AddDbContext<DayInFocusDbContext>(options => options.UseNpgsql(connectionString));
-            services.AddHttpContextAccessor();
+        }
+
+        /// <summary>Зарегистрировать репозиторий пользовательских сессий.</summary>
+        /// <param name="services">Коллекция сервисов приложения.</param>
+        private static void AddRepositories(this IServiceCollection services)
+        {
             services.AddScoped<IUserSessionRepository, UserSessionRepository>();
-            services.AddScoped<IRoleSeeder, RoleSeeder>();
-            services.AddScoped<ISeeder, Seeder>();
+        }
+
+        /// <summary>Зарегистрировать сервисы входа, почты и ограничения запросов.</summary>
+        /// <param name="services">Коллекция сервисов приложения.</param>
+        /// <param name="configuration">Конфигурация ограничений запросов.</param>
+        private static void AddServices(
+            this IServiceCollection services,
+            IConfiguration configuration)
+        {
+            services.AddHttpContextAccessor();
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<ISignInService, SignInService>();
             services.AddScoped<ICurrentUserService, CurrentUserService>();
@@ -32,10 +61,14 @@ namespace DayInFocusAPI.Extensions
             services.AddSingleton<IEmailRateLimiter, EmailRateLimiter>();
             services.AddSingleton<ILoginRateLimiter, LoginRateLimiter>();
             services.AddAbuseProtection(configuration);
-            services.AddIdentity();
-            services.AddAuthorizationPolicies();
+        }
 
-            return services;
+        /// <summary>Зарегистрировать сидеры начальных данных.</summary>
+        /// <param name="services">Коллекция сервисов приложения.</param>
+        private static void AddSeeder(this IServiceCollection services)
+        {
+            services.AddScoped<IRoleSeeder, RoleSeeder>();
+            services.AddScoped<ISeeder, Seeder>();
         }
     }
 }
