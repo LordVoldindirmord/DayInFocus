@@ -15,4 +15,11 @@
     <ProjectReference Include="..\DayInFocus.DAL\DayInFocus.DAL.csproj" />
     <ProjectReference Include="..\DayInFocus.Domain\DayInFocus.Domain.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Account\" />
+    <Folder Include="Habbits\" />
+    <Folder Include="Entertainment\" />
+    <Folder Include="News\" />
+  </ItemGroup>
 </Project>
