@@ -6,22 +6,25 @@ namespace DayInFocus.Domain.Entity
     public class TarotCardEntity
     {
         /// <summary>
-        /// Идентификатор карты.
+        /// Первичный ключ карты.
         /// </summary>
         public Guid Id { get; set; }
 
         /// <summary>
         /// Название карты.
+        /// <para>Максимальная длина в БД – 100 символов.</para>
         /// </summary>
         public string Name { get; set; } = null!;
 
         /// <summary>
-        /// Текст значения карты для отображения пользователю.
+        /// Значение карты для отображения пользователю.
+        /// <para>Максимальная длина в БД – 2000 символов.</para>
         /// </summary>
         public string Meaning { get; set; } = null!;
 
         /// <summary>
-        /// Обязательный адрес изображения карты.
+        /// Адрес изображения карты.
+        /// <para>Максимальная длина в БД – 2048 символов.</para>
         /// </summary>
         public string ImageUrl { get; set; } = null!;
 

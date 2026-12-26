@@ -6,24 +6,25 @@ namespace DayInFocus.Domain.Entity
     public class TarotDrawEntity
     {
         /// <summary>
-        /// Идентификатор вытягивания.
+        /// Первичный ключ вытягивания.
         /// </summary>
         public Guid Id { get; set; }
 
         /// <summary>
-        /// Календарный день, к которому пользователь отнес вытягивание.
+        /// Календарная дата, выбранная пользователем.
         /// </summary>
         public DateOnly SelectedDate { get; set; }
 
         /// <summary>
-        /// Фактический момент вытягивания карты в UTC.
+        /// Момент вытягивания в UTC, который задает приложение.
         /// </summary>
         public DateTimeOffset DrawnAt { get; set; }
 
         // ========================= FK =========================
 
         /// <summary>
-        /// Идентификатор пользователя, вытянувшего карту.
+        /// Внешний ключ пользователя.
+        /// <para>Каскадное удаление.</para>
         /// </summary>
         public Guid UserId { get; set; }
 
@@ -33,7 +34,8 @@ namespace DayInFocus.Domain.Entity
         public UserEntity User { get; set; } = null!;
 
         /// <summary>
-        /// Идентификатор вытянутой карты.
+        /// Внешний ключ карты.
+        /// <para>Удаление запрещено при наличии связанных записей.</para>
         /// </summary>
         public Guid TarotCardId { get; set; }
 

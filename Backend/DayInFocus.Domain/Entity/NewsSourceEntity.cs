@@ -6,24 +6,27 @@ namespace DayInFocus.Domain.Entity
     public class NewsSourceEntity
     {
         /// <summary>
-        /// Идентификатор источника.
+        /// Первичный ключ источника.
         /// </summary>
         public Guid Id { get; set; }
 
         /// <summary>
         /// Название источника для новостной карточки.
+        /// <para>Максимальная длина в БД – 200 символов.</para>
         /// </summary>
         public string Name { get; set; } = null!;
 
         /// <summary>
         /// Адрес RSS-ленты.
+        /// <para>Максимальная длина в БД – 2048 символов.</para>
         /// </summary>
         public string FeedUrl { get; set; } = null!;
 
         // ========================= FK =========================
 
         /// <summary>
-        /// Обязательный внешний ключ темы публикаций этой ленты.
+        /// Внешний ключ темы.
+        /// <para>Удаление запрещено при наличии связанных записей.</para>
         /// </summary>
         public Guid NewsTopicId { get; set; }
 

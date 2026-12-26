@@ -6,24 +6,26 @@ namespace DayInFocus.Domain.Entity
     public class HabitEntity
     {
         /// <summary>
-        /// Идентификатор привычки.
+        /// Первичный ключ привычки.
         /// </summary>
         public Guid Id { get; set; }
 
         /// <summary>
         /// Название привычки в календаре.
+        /// <para>Максимальная длина в БД – 100 символов.</para>
         /// </summary>
         public string Name { get; set; } = null!;
 
         /// <summary>
-        /// Момент создания привычки в UTC.
+        /// Момент создания привычки в UTC, который задает приложение.
         /// </summary>
         public DateTimeOffset CreatedAt { get; set; }
 
         // ========================= FK =========================
 
         /// <summary>
-        /// Идентификатор владельца привычки.
+        /// Внешний ключ владельца.
+        /// <para>Каскадное удаление.</para>
         /// </summary>
         public Guid UserId { get; set; }
 

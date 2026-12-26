@@ -23,6 +23,8 @@ namespace DayInFocus.DAL.Context
 
         public DbSet<DailyInstallationEntity> DailyInstallations => Set<DailyInstallationEntity>();
 
+        public DbSet<NewsTopic> NewsTopics => Set<NewsTopic>();
+
         public DbSet<NewsSourceEntity> NewsSources => Set<NewsSourceEntity>();
 
         public DbSet<NewsArticleEntity> NewsArticles => Set<NewsArticleEntity>();

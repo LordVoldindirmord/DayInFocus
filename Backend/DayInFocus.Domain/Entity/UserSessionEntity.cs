@@ -6,24 +6,25 @@ namespace DayInFocus.Domain.Entity
     public class UserSessionEntity
     {
         /// <summary>
-        /// Идентификатор отдельной сессии.
+        /// Первичный ключ сессии.
         /// </summary>
         public Guid Id { get; set; }
 
         /// <summary>
-        /// Билет аутентификации, защищенный ASP.NET Core Data Protection.
+        /// Билет аутентификации, защищенный ASP.NET Core Data Protection. Хранится в БД как <c>bytea</c>.
         /// </summary>
         public byte[] ProtectedTicket { get; set; } = null!;
 
         /// <summary>
-        /// Момент истечения сессии в UTC, вычисляемый cookie-аутентификацией.
+        /// Момент истечения сессии в UTC, который задает cookie-аутентификация.
         /// </summary>
         public DateTimeOffset ExpiresAt { get; set; }
 
         // ========================= FK =========================
 
         /// <summary>
-        /// Идентификатор владельца сессии.
+        /// Внешний ключ владельца.
+        /// <para>Каскадное удаление.</para>
         /// </summary>
         public Guid UserId { get; set; }
 

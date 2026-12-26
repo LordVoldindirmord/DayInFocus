@@ -6,24 +6,25 @@ namespace DayInFocus.Domain.Entity
     public class DiceRollEntity
     {
         /// <summary>
-        /// Идентификатор броска.
+        /// Первичный ключ броска.
         /// </summary>
         public Guid Id { get; set; }
 
         /// <summary>
-        /// Выпавшее значение от 1 до 6.
+        /// Выпавшее значение. БД допускает целые числа от 1 до 6 включительно.
         /// </summary>
         public int Value { get; set; }
 
         /// <summary>
-        /// Фактический момент броска в UTC.
+        /// Момент броска в UTC, который задает приложение.
         /// </summary>
         public DateTimeOffset RolledAt { get; set; }
 
         // ========================= FK =========================
 
         /// <summary>
-        /// Идентификатор пользователя, сделавшего бросок.
+        /// Внешний ключ пользователя.
+        /// <para>Каскадное удаление.</para>
         /// </summary>
         public Guid UserId { get; set; }
 

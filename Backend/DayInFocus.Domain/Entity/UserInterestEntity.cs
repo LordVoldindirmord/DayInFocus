@@ -12,18 +12,20 @@ namespace DayInFocus.Domain.Entity
     {
         /// <summary>
         /// Вес темы для персонализации новостной подборки.
+        /// <para>БД хранит до 12 цифр, из них до 6 после запятой.</para>
         /// </summary>
         public decimal Weight { get; set; }
 
         /// <summary>
-        /// Признак того, что пользователь явно выбрал тему в профиле.
+        /// Значение <c>true</c> означает, что пользователь явно выбрал тему в профиле.
         /// </summary>
         public bool IsSelected { get; set; }
 
         // ========================= FK =========================
 
         /// <summary>
-        /// Идентификатор пользователя.
+        /// Внешний ключ пользователя. Вместе с <see cref="NewsTopicId"/> образует первичный ключ.
+        /// <para>Каскадное удаление.</para>
         /// </summary>
         public Guid UserId { get; set; }
 
@@ -33,7 +35,8 @@ namespace DayInFocus.Domain.Entity
         public UserEntity User { get; set; } = null!;
 
         /// <summary>
-        /// Идентификатор темы, к которой относятся выбор и вес.
+        /// Внешний ключ темы.
+        /// <para>Каскадное удаление.</para>
         /// </summary>
         public Guid NewsTopicId { get; set; }
 

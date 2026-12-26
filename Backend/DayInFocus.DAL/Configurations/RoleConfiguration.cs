@@ -6,9 +6,11 @@ namespace DayInFocus.DAL.Configurations
 {
     public class RoleConfiguration : IEntityTypeConfiguration<RoleEntity>
     {
-        /// <inheritdoc/>
         public void Configure(EntityTypeBuilder<RoleEntity> builder)
         {
+            builder
+                .Property(role => role.RoleDescription)
+                .HasMaxLength(256);
         }
     }
 }

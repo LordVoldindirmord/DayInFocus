@@ -6,14 +6,15 @@ namespace DayInFocus.Domain.Entity
     public class HabitCompletionEntity
     {
         /// <summary>
-        /// Выбранная в календаре дата выполнения.
+        /// Дата выполнения. Вместе с <see cref="HabitId"/> образует первичный ключ.
         /// </summary>
         public DateOnly Date { get; set; }
 
         // ========================= FK =========================
 
         /// <summary>
-        /// Идентификатор выполненной привычки.
+        /// Внешний ключ привычки.
+        /// <para>Каскадное удаление.</para>
         /// </summary>
         public Guid HabitId { get; set; }
 

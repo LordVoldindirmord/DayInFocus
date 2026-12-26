@@ -3,17 +3,21 @@ using Microsoft.AspNetCore.Identity;
 namespace DayInFocus.Domain.Entity
 {
     /// <summary>
-    /// Учетная запись пользователя DayInFocus в таблице <c>AspNetUsers</c>.
+    /// Учетная запись пользователя в таблице <c>AspNetUsers</c>.
+    /// <para><c>Id</c> – первичный ключ UUID. Поля <c>UserName</c>, <c>NormalizedUserName</c>, <c>Email</c> и <c>NormalizedEmail</c> вмещают до 256 символов каждое.</para>
+    /// <para>В БД уникально заданное значение <c>NormalizedUserName</c>. Уникальность email проверяет ASP.NET Core Identity в приложении.</para>
     /// </summary>
     public class UserEntity : IdentityUser<Guid>
     {
         /// <summary>
-        /// Момент создания аккаунта.
+        /// Момент создания аккаунта в UTC.
+        /// <para>Если приложение не передало значение, БД подставляет <c>CURRENT_TIMESTAMP</c>.</para>
         /// </summary>
         public DateTimeOffset CreatedAt { get; set; }
 
         /// <summary>
-        /// Дата рождения пользователя.
+        /// Дата рождения пользователя без времени. <c>null</c> означает, что дата не указана.
+        /// <para>Если дата указана, БД проверяет, что пользователю не менее 6 полных лет.</para>
         /// </summary>
         public DateOnly? BirthDate { get; set; }
 

@@ -6,14 +6,15 @@ namespace DayInFocus.Domain.Entity
     public class NewsFeedbackEntity
     {
         /// <summary>
-        /// Оценка публикации.
+        /// Значение <c>true</c> означает «Интересно», <c>false</c> – «Неинтересно». Отсутствие записи означает, что оценки еще нет.
         /// </summary>
         public bool IsInteresting { get; set; }
 
         // ========================= FK =========================
 
         /// <summary>
-        /// Идентификатор пользователя, поставившего оценку.
+        /// Внешний ключ пользователя. Вместе с <see cref="NewsArticleId"/> образует первичный ключ.
+        /// <para>Каскадное удаление.</para>
         /// </summary>
         public Guid UserId { get; set; }
 
@@ -23,7 +24,8 @@ namespace DayInFocus.Domain.Entity
         public UserEntity User { get; set; } = null!;
 
         /// <summary>
-        /// Идентификатор оцененной публикации.
+        /// Внешний ключ публикации.
+        /// <para>Каскадное удаление.</para>
         /// </summary>
         public Guid NewsArticleId { get; set; }
 
