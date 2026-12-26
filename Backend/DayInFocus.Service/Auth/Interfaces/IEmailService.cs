@@ -3,7 +3,7 @@ using DayInFocus.Domain.InternalModel.Auth;
 namespace DayInFocus.Service.Auth.Interfaces
 {
     /// <summary>
-    /// Внутренний сервис отправки HTML-писем с общим минутным интервалом на получателя.
+    /// <b>ВНУТРЕННИЙ</b> сервис отправки HTML-писем с общим минутным интервалом на получателя.
     /// </summary>
     public interface IEmailService
     {

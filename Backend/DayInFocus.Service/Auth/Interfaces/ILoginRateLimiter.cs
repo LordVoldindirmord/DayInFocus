@@ -1,7 +1,7 @@
 namespace DayInFocus.Service.Auth.Interfaces
 {
     /// <summary>
-    /// Ограничивает новые попытки входа независимо от блокировки Identity и действующих сессий.
+    /// <b>ВНУТРЕННИЙ</b> сервис для ограничения новых попыток входа независимо от блокировки Identity и действующих сессий.
     /// Singleton с ограниченной емкостью; учет сбрасывается при перезапуске процесса.
     /// </summary>
     public interface ILoginRateLimiter

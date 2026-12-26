@@ -3,7 +3,7 @@ using DayInFocus.Domain.Enum;
 namespace DayInFocus.Service.Auth.Interfaces
 {
     /// <summary>
-    /// Сервис для получения данных текущего пользователя из ClaimsPrincipal
+    /// <b>ВНУТРЕННИЙ</b> cервис для получения данных текущего пользователя из ClaimsPrincipal
     /// </summary>
     public interface ICurrentUserService
     {

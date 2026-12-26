@@ -5,7 +5,7 @@ using DayInFocus.Domain.ResponseModel;
 namespace DayInFocus.Service.Auth.Interfaces
 {
     /// <summary>
-    /// Внутренний сервис первичной настройки интересов. Право на выбор и выдачу сессии проверяет
+    /// <b>ВНУТРЕННИЙ</b> сервис первичной настройки интересов. Право на выбор и выдачу сессии проверяет
     /// <see cref="IAuthService"/>. Все изменения выполняются в транзакции вызывающего кода.
     /// </summary>
     public interface IOnboardingService

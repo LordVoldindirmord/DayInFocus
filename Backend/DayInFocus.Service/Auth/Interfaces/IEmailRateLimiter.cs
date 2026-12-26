@@ -1,7 +1,7 @@
 namespace DayInFocus.Service.Auth.Interfaces
 {
     /// <summary>
-    /// Общий для одного процесса учет SMTP-попыток с ограниченной емкостью и общими бюджетами.
+    /// <b>ВНУТРЕННИЙ</b> сервис для одного процесса учет SMTP-попыток с ограниченной емкостью и общими бюджетами.
     /// </summary>
     public interface IEmailRateLimiter
     {
