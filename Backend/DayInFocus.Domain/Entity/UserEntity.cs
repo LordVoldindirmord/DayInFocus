@@ -22,10 +22,11 @@ namespace DayInFocus.Domain.Entity
         public DateOnly? BirthDate { get; set; }
 
         /// <summary>
-        /// Момент завершения первичного выбора тем в UTC. Приложение устанавливает его один раз.
-        /// <para>В БД допускается <c>null</c> до завершения выбора, в том числе у старых аккаунтов.</para>
+        /// Завершил ли пользователь первичный выбор тем. Последующее редактирование интересов флаг не меняет.
+        /// <para>В БД поле обязательно, по умолчанию <c>false</c>. Приложение устанавливает <c>true</c>
+        /// в одной транзакции с сохранением первичного выбора.</para>
         /// </summary>
-        public DateTimeOffset? OnboardingCompletedAt { get; set; }
+        public bool IsOnboardingCompleted { get; set; }
 
         // ========================= FK =========================
 

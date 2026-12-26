@@ -110,7 +110,7 @@ namespace DayInFocus.Service.Auth.Implementations
                     .SingleOrDefaultAsync();
 
                 // После ожидания блокировки заново учитываем срок и результат параллельного выбора.
-                if (account == null || account.OnboardingCompletedAt != null
+                if (account == null || account.IsOnboardingCompleted
                     || account.SecurityStamp != ticket.SecurityStamp || ticket.ExpiresAt <= _clock.GetUtcNow())
                     return InvalidTicket();
 
@@ -535,7 +535,7 @@ namespace DayInFocus.Service.Auth.Implementations
             if (denied != null)
                 return denied;
 
-            if (user.OnboardingCompletedAt == null)
+            if (!user.IsOnboardingCompleted)
             {
                 var topics = await _onboarding.GetTopicsAsync(user.Id);
 

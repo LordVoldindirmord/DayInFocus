@@ -19,7 +19,7 @@ namespace DayInFocus.Service.Auth.Interfaces
         Task<IReadOnlyList<InterestTopicResponse>> GetTopicsAsync(Guid userId);
 
         /// <summary>
-        /// Сохраняет полный первичный выбор без изменения весов. Отметка завершения
+        /// Сохраняет полный первичный выбор без изменения весов. Установка флага завершения
         /// погашает все временные токены аккаунта, смена SecurityStamp отзывает старые cookie.
         /// </summary>
         /// <param name="user">Проверенный аккаунт, заблокированный для изменения в текущей транзакции.</param>

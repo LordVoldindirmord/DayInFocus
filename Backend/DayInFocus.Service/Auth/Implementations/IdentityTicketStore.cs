@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using DayInFocus.Service.Auth.Attributes;
 
 namespace DayInFocus.Service.Auth.Implementations
 {

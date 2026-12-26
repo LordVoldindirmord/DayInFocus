@@ -12,16 +12,13 @@ namespace DayInFocus.Service.Auth.Implementations
     {
         private readonly DayInFocusDbContext _context;
         private readonly UserManager<UserEntity> _userManager;
-        private readonly TimeProvider _clock;
 
         public OnboardingService(
             DayInFocusDbContext context,
-            UserManager<UserEntity> userManager,
-            TimeProvider clock)
+            UserManager<UserEntity> userManager)
         {
             _context = context;
             _userManager = userManager;
-            _clock = clock;
         }
 
         /// <inheritdoc/>
@@ -63,7 +60,7 @@ namespace DayInFocus.Service.Auth.Implementations
                 interest.IsSelected = selected.Contains(interest.NewsTopicId);
 
             // Identity сохраняет изменения общего контекста и обновляет ConcurrencyStamp.
-            user.OnboardingCompletedAt = _clock.GetUtcNow();
+            user.IsOnboardingCompleted = true;
             var result = await _userManager.UpdateSecurityStampAsync(user);
 
             if (!result.Succeeded)

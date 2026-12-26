@@ -1,4 +1,4 @@
-namespace DayInFocus.Service.Auth
+namespace DayInFocus.Service.Auth.Attributes
 {
     /// <summary>
     /// Вход по независимому подтверждению личности. Cookie из запроса не используется
