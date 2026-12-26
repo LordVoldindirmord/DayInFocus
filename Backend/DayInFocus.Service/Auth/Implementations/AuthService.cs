@@ -1,13 +1,16 @@
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 using DayInFocus.DAL.Context;
 using DayInFocus.Domain.DTO.Request.Auth;
 using DayInFocus.Domain.DTO.Response.Auth;
 using DayInFocus.Domain.Entity;
 using DayInFocus.Domain.Enum;
 using DayInFocus.Domain.Extensions;
+using DayInFocus.Domain.InternalModel.Auth;
 using DayInFocus.Domain.ResponseModel;
 using DayInFocus.Service.Auth.Interfaces;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -17,6 +20,9 @@ namespace DayInFocus.Service.Auth.Implementations
 {
     public class AuthService : IAuthService
     {
+        private readonly IOnboardingService _onboarding;
+        private readonly IDataProtector _protector;
+        private readonly TimeProvider _clock;
         private readonly DayInFocusDbContext _context;
         private readonly ILoginRateLimiter _loginRateLimiter;
         private readonly UserManager<UserEntity> _userManager;
@@ -27,6 +33,9 @@ namespace DayInFocus.Service.Auth.Implementations
         private readonly IEmailTemplateBuilder _emailTemplateBuilder;
 
         public AuthService(
+            IOnboardingService onboarding,
+            IDataProtectionProvider protectionProvider,
+            TimeProvider clock,
             DayInFocusDbContext context,
             UserManager<UserEntity> userManager,
             ISignInService signInService,
@@ -36,6 +45,9 @@ namespace DayInFocus.Service.Auth.Implementations
             IEmailTemplateBuilder emailTemplateBuilder,
             ILoginRateLimiter loginRateLimiter)
         {
+            _onboarding = onboarding;
+            _protector = protectionProvider.CreateProtector("DayInFocus.CompleteOnboarding.v1");
+            _clock = clock;
             _context = context;
             _loginRateLimiter = loginRateLimiter;
             _userManager = userManager;
@@ -47,30 +59,81 @@ namespace DayInFocus.Service.Auth.Implementations
         }
 
         /// <inheritdoc/>
-        public async Task<InternalResponse<bool>> ConfirmEmailAsync(ConfirmEmailRequest request)
+        public async Task<InternalResponse<LoginResponse>> ConfirmEmailAsync(ConfirmEmailRequest request)
         {
-            // Поиск пользователя по Id
             var user = await _userManager.FindByIdAsync(request.UserId.ToString());
 
             if (user == null)
-                return CreatorResponse.NotFound<bool>("Пользователь не найден");
+                return CreatorResponse.NotFound<LoginResponse>("Пользователь не найден");
 
-            // Проверка, подтвержден ли уже Email
             if (user.EmailConfirmed)
-                return CreatorResponse.Conflict<bool>("Email уже подтвержден");
+                return CreatorResponse.Conflict<LoginResponse>("Email уже подтвержден");
 
-            // Подтверждение самого Email
-            var confirmResult = await _userManager.ConfirmEmailAsync(user, request.Token);
+            // При гонке только один запрос обновит запись с исходным ConcurrencyStamp.
+            var result = await _userManager.ConfirmEmailAsync(
+                user,
+                request.Token
+            );
 
-            if (!confirmResult.Succeeded)
+            if (!result.Succeeded)
             {
-                var errors = string.Join("; ", confirmResult.Errors.Select(e => e.Description));
-                return CreatorResponse.BadRequest<bool>(errors);
+                if (result.Errors.Any(error => error.Code == nameof(IdentityErrorDescriber.ConcurrencyFailure)))
+                    return CreatorResponse.Conflict<LoginResponse>("Состояние аккаунта изменилось. Повторите вход");
+
+                var errors = string.Join(
+                    "; ",
+                    result.Errors.Select(error => error.Description)
+                );
+
+                return CreatorResponse.BadRequest<LoginResponse>(errors);
             }
 
-            return CreatorResponse.Ok(
-                true,
-                "Email успешно подтвержден"
+            return await ContinueLoginAsync(
+                user,
+                rememberMe: false
+            );
+        }
+
+        /// <inheritdoc/>
+        public async Task<InternalResponse<LoginResponse>> CompleteOnboardingAsync(CompleteOnboardingRequest request)
+        {
+            var ticket = ReadTicket(request.OnboardingToken);
+
+            if (ticket == null)
+                return InvalidTicket();
+
+            UserEntity user;
+
+            await using (var transaction = await _context.Database.BeginTransactionAsync())
+            {
+                var account = await LockedAccount(ticket.UserId)
+                    .SingleOrDefaultAsync();
+
+                // После ожидания блокировки заново учитываем срок и результат параллельного выбора.
+                if (account == null || account.OnboardingCompletedAt != null
+                    || account.SecurityStamp != ticket.SecurityStamp || ticket.ExpiresAt <= _clock.GetUtcNow())
+                    return InvalidTicket();
+
+                var denied = await CheckAccountAsync(account);
+
+                if (denied != null)
+                    return denied;
+
+                var result = await _onboarding.CompleteAsync(
+                    account,
+                    request.TopicIds
+                );
+
+                if (!result.IsSuccess)
+                    return result.Repack<LoginResponse>();
+
+                await transaction.CommitAsync();
+                user = account;
+            }
+
+            return await ContinueLoginAsync(
+                user,
+                ticket.RememberMe
             );
         }
 
@@ -119,28 +182,9 @@ namespace DayInFocus.Service.Auth.Implementations
             if (!isPasswordValid)
                 return CreatorResponse.Unauthorized<LoginResponse>("Неверный Login/Email или пароль");
 
-            // Заблокированному пользователю не выдаются cookie и серверная сессия.
-            if (await _userManager.IsLockedOutAsync(user))
-                return CreatorResponse.Forbidden<LoginResponse>("Учетная запись заблокирована");
-
-            if (!user.EmailConfirmed)
-                return CreatorResponse.Forbidden<LoginResponse>("Email не подтвержден. Проверьте почту");
-
-            // Все чтения для ответа завершаются до выдачи новой сессии.
-            var role = await GetUserRole(user);
-            var response = BuildLoginResponse(
+            return await ContinueLoginAsync(
                 user,
-                role
-            );
-
-            await _signInService.SignInAsync(
-                user,
-                isPersistent: request.RememberMe
-            );
-
-            return CreatorResponse.Ok(
-                response,
-                "Вход выполнен успешно"
+                request.RememberMe
             );
         }
 
@@ -166,33 +210,62 @@ namespace DayInFocus.Service.Auth.Implementations
                 UserName = request.Login,
             };
 
-            // Учетная запись и ее роль сохраняются одной транзакцией.
+            // Регистрация и добавление темы не должны пропустить друг друга в параллельных транзакциях.
             await using (var transaction = await _context.Database.BeginTransactionAsync())
             {
                 try
                 {
-                    var createResult = await _userManager.CreateAsync(user, request.Password);
+                    await _context.Database.ExecuteSqlRawAsync("""LOCK TABLE "NewsTopics" IN SHARE MODE""");
+
+                    var createResult = await _userManager.CreateAsync(
+                        user,
+                        request.Password
+                    );
+
                     if (!createResult.Succeeded)
                     {
                         var duplicateEmail = createResult.Errors.Any(error => error.Code == nameof(IdentityErrorDescriber.DuplicateEmail));
                         var duplicateLogin = createResult.Errors.Any(error => error.Code == nameof(IdentityErrorDescriber.DuplicateUserName));
+
                         if (duplicateEmail)
                             return CreatorResponse.Conflict<RegisterResponse>("Пользователь с таким Email уже существует");
 
                         if (duplicateLogin)
                             return CreatorResponse.Conflict<RegisterResponse>("Пользователь с таким Login уже существует");
 
-                        var errors = string.Join("; ", createResult.Errors.Select(error => error.Description).Distinct());
+                        var errors = string.Join(
+                            "; ",
+                            createResult.Errors
+                                .Select(error => error.Description)
+                                .Distinct()
+                        );
+
                         return CreatorResponse.BadRequest<RegisterResponse>(errors);
                     }
 
-                    var addRoleResult = await _userManager.AddToRoleAsync(user, UserRole.User.RoleToDbString());
+                    var addRoleResult = await _userManager.AddToRoleAsync(
+                        user,
+                        UserRole.User.RoleToDbString()
+                    );
+
                     if (!addRoleResult.Succeeded)
                     {
-                        var errors = string.Join("; ", addRoleResult.Errors.Select(error => error.Description));
-                        _logger.LogError("Не удалось назначить роль новому пользователю: {Errors}", errors);
+                        var errors = string.Join(
+                            "; ",
+                            addRoleResult.Errors.Select(error => error.Description)
+                        );
+                        _logger.LogError(
+                            "Не удалось назначить роль новому пользователю: {Errors}",
+                            errors
+                        );
+
                         return CreatorResponse.InternalError<RegisterResponse>("Не удалось создать учетную запись");
                     }
+
+                    await _context.Database.ExecuteSqlAsync($"""
+                        INSERT INTO "UserInterests" ("UserId", "NewsTopicId", "IsSelected", "Weight")
+                        SELECT {user.Id}, "Id", FALSE, 0 FROM "NewsTopics"
+                        """);
 
                     await transaction.CommitAsync();
                 }
@@ -203,6 +276,7 @@ namespace DayInFocus.Service.Auth.Implementations
                 } postgresException)
                 {
                     var field = postgresException.ConstraintName == "EmailIndex" ? "Email" : "Login";
+
                     return CreatorResponse.Conflict<RegisterResponse>($"Пользователь с таким {field} уже существует");
                 }
             }
@@ -270,7 +344,11 @@ namespace DayInFocus.Service.Auth.Implementations
                 return CreatorResponse.Conflict<bool>("Email не подтвержден");
 
             // Сброс пароля
-            var resetResult = await _userManager.ResetPasswordAsync(user, request.Token, request.NewPassword);
+            var resetResult = await _userManager.ResetPasswordAsync(
+                user,
+                request.Token,
+                request.NewPassword
+            );
 
             if (!resetResult.Succeeded)
             {
@@ -284,14 +362,21 @@ namespace DayInFocus.Service.Auth.Implementations
                 return CreatorResponse.BadRequest<bool>(errors);
             }
 
-            return CreatorResponse.Ok(true, "Пароль успешно изменен");
+            return CreatorResponse.Ok(
+                true,
+                "Пароль успешно изменен"
+            );
         }
 
         /// <inheritdoc/>
         public async Task<InternalResponse<bool>> LogoutAsync()
         {
             await _signInService.SignOutAsync();
-            return CreatorResponse.Ok(true, "Выход выполнен успешно");
+
+            return CreatorResponse.Ok(
+                true,
+                "Выход выполнен успешно"
+            );
         }
 
         /// <summary>
@@ -422,21 +507,136 @@ namespace DayInFocus.Service.Auth.Implementations
             return "missing:" + Convert.ToHexString(hash);
         }
 
-        private async Task<UserRole> GetUserRole(UserEntity user)
+        /// <summary>
+        /// Проверяет актуальность доказательства входа и состояние аккаунта. При завершенном
+        /// выборе удерживает блокировку от изменения пароля до записи сессии в отдельном контексте.
+        /// </summary>
+        /// <param name="verified">Аккаунт после успешной проверки или сохранения выбора.</param>
+        /// <param name="rememberMe">Сохранить ли cookie между сеансами браузера.</param>
+        /// <returns>Сессия, запрос первичного выбора или отказ без выдачи сессии.</returns>
+        /// <exception cref="Exception">Ошибка чтения, защиты токена или выдачи сессии.</exception>
+        private async Task<InternalResponse<LoginResponse>> ContinueLoginAsync(
+            UserEntity verified,
+            bool rememberMe)
         {
+            var stamp = verified.SecurityStamp;
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+
+            // После ожидания блокировки нужна свежая версия, даже если Identity уже загрузил пользователя.
+            var user = await LockedAccount(verified.Id)
+                .AsNoTracking()
+                .SingleOrDefaultAsync();
+
+            if (user == null || stamp == null || user.SecurityStamp != stamp)
+                return CreatorResponse.Unauthorized<LoginResponse>("Учетные данные изменились. Повторите вход");
+
+            var denied = await CheckAccountAsync(user);
+
+            if (denied != null)
+                return denied;
+
+            if (user.OnboardingCompletedAt == null)
+            {
+                var topics = await _onboarding.GetTopicsAsync(user.Id);
+
+                if (topics.Count == 0)
+                    return CreatorResponse.Conflict<LoginResponse>("Каталог тем пуст. Повторите вход позже");
+
+                var ticket = new OnboardingTicket
+                {
+                    UserId = user.Id,
+                    SecurityStamp = stamp,
+                    RememberMe = rememberMe,
+                    ExpiresAt = _clock
+                        .GetUtcNow()
+                        .AddMinutes(10),
+                };
+                var token = _protector.Protect(JsonSerializer.Serialize(ticket));
+                await transaction.CommitAsync();
+
+                return CreatorResponse.Ok(
+                    new LoginResponse
+                    {
+                        RequiresInterestSelection = true,
+                        Topics = topics,
+                        OnboardingToken = token,
+                    },
+                    "Выберите хотя бы одну тему"
+                );
+            }
+
             var roles = await _userManager.GetRolesAsync(user);
-
             var primaryRole = roles.FirstOrDefault() ?? UserRole.User.RoleToDbString();
+            var response = new LoginResponse
+            {
+                RequiresInterestSelection = false,
+                Login = user.UserName!,
+                Role = primaryRole.DbStringToRole(),
+            };
 
-            var role = primaryRole.DbStringToRole();
+            await _signInService.SignInAsync(
+                user,
+                rememberMe
+            );
+            await transaction.CommitAsync();
 
-            return role;
+            return CreatorResponse.Ok(
+                response,
+                "Вход выполнен успешно"
+            );
         }
 
-        private LoginResponse BuildLoginResponse(UserEntity user, UserRole role) => new LoginResponse()
+        /// <summary>
+        /// Сериализует изменения аккаунта, сохраняя возможность вставить сессию с внешним ключом.
+        /// </summary>
+        /// <param name="userId">Идентификатор аккаунта.</param>
+        /// <returns>Запрос для выполнения внутри транзакции с блокировкой до ее завершения.</returns>
+        private IQueryable<UserEntity> LockedAccount(Guid userId) =>
+            _context.Users.FromSql($"""SELECT * FROM "AspNetUsers" WHERE "Id" = {userId} FOR NO KEY UPDATE""");
+
+        /// <summary>
+        /// Проверяет общие условия доступа после установления личности.
+        /// </summary>
+        /// <param name="user">Актуальная учетная запись.</param>
+        /// <returns>Отказ 403 либо <c>null</c>, если можно продолжить вход.</returns>
+        /// <exception cref="Exception">Ошибка проверки блокировки Identity.</exception>
+        private async Task<InternalResponse<LoginResponse>?> CheckAccountAsync(UserEntity user)
         {
-            Login = user!.UserName!,
-            Role = role,
-        };
+            if (await _userManager.IsLockedOutAsync(user))
+                return CreatorResponse.Forbidden<LoginResponse>("Учетная запись заблокирована");
+
+            if (!user.EmailConfirmed)
+                return CreatorResponse.Forbidden<LoginResponse>("Email не подтвержден. Проверьте почту");
+
+            return null;
+        }
+
+        /// <summary>
+        /// Снимает защиту только с токена первичного выбора. Срок проверяется под блокировкой.
+        /// </summary>
+        /// <param name="token">Полученная от клиента строка.</param>
+        /// <returns>Данные входа либо <c>null</c> для чужого формата или неверной защиты.</returns>
+        private OnboardingTicket? ReadTicket(string token)
+        {
+            try
+            {
+                return JsonSerializer.Deserialize<OnboardingTicket>(_protector.Unprotect(token));
+            }
+            catch (CryptographicException)
+            {
+                return null;
+            }
+            catch (JsonException)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Формирует общий отказ без раскрытия состояния аккаунта.
+        /// </summary>
+        /// <returns>Ответ 401 с предложением заново войти.</returns>
+        private static InternalResponse<LoginResponse> InvalidTicket() =>
+            CreatorResponse.Unauthorized<LoginResponse>("Временный токен недействителен. Повторите вход");
     }
 }

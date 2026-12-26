@@ -37,7 +37,7 @@ namespace DayInFocus.Domain.InternalModel.Auth
         public int EmailLimit { get; init; } = 10;
 
         /// <summary>
-        /// Общий максимум запросов подтверждения почты и смены пароля с одного IP.
+        /// Общий максимум запросов подтверждения почты, первичного выбора тем и смены пароля с одного IP.
         /// </summary>
         [Range(1, 100000)]
         public int TokenLimit { get; init; } = 20;

@@ -53,6 +53,7 @@ namespace DayInFocusAPI.Extensions
         {
             services.AddHttpContextAccessor();
             services.AddScoped<IAuthService, AuthService>();
+            services.AddScoped<IOnboardingService, OnboardingService>();
             services.AddScoped<ISignInService, SignInService>();
             services.AddScoped<ICurrentUserService, CurrentUserService>();
             services.AddScoped<IEmailService, EmailService>();

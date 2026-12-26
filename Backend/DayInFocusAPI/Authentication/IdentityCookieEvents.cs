@@ -37,7 +37,8 @@ namespace DayInFocusAPI.Authentication
             // На каждом запросе проверяются существование аккаунта и актуальность SecurityStamp.
             var user = await _signInManager.ValidateSecurityStampAsync(context.Principal);
 
-            if (user == null || !user.EmailConfirmed || await _userManager.IsLockedOutAsync(user))
+            if (user == null || !user.EmailConfirmed || user.OnboardingCompletedAt == null
+                || await _userManager.IsLockedOutAsync(user))
             {
                 await RejectAsync(context);
 

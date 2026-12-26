@@ -12,6 +12,11 @@ namespace DayInFocus.DAL.Configurations
                 .Property(user => user.CreatedAt)
                 .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
+            // Проверки Identity до INSERT недостаточно при параллельной регистрации.
+            builder
+                .HasIndex(user => user.NormalizedEmail)
+                .IsUnique();
+
             builder.ToTable(
                 "AspNetUsers",
                 table => table.HasCheckConstraint(

@@ -1,6 +1,7 @@
 using DayInFocusAPI.RateLimiting;
 using DayInFocus.Domain.Enum;
 using DayInFocus.Domain.DTO.Request.Auth;
+using DayInFocus.Service.Auth;
 using DayInFocus.Service.Auth.Interfaces;
 using DayInFocusAPI.Extensions;
 using Microsoft.AspNetCore.Mvc;
@@ -28,6 +29,7 @@ namespace DayInFocusAPI.Controllers
         }
 
         [HttpPost("login")]
+        [NewSession]
         [AuthRateLimit(AuthRequestKind.Login)]
         public async Task<IActionResult> Login([FromBody] LoginRequest request)
         {
@@ -37,10 +39,21 @@ namespace DayInFocusAPI.Controllers
         }
 
         [HttpPost("confirm-email")]
+        [NewSession]
         [AuthRateLimit(AuthRequestKind.Token)]
         public async Task<IActionResult> ConfirmEmail([FromBody] ConfirmEmailRequest request)
         {
             var response = await _authService.ConfirmEmailAsync(request);
+
+            return this.ToActionResult(response);
+        }
+
+        [HttpPost("complete-onboarding")]
+        [NewSession]
+        [AuthRateLimit(AuthRequestKind.Token)]
+        public async Task<IActionResult> CompleteOnboarding([FromBody] CompleteOnboardingRequest request)
+        {
+            var response = await _authService.CompleteOnboardingAsync(request);
 
             return this.ToActionResult(response);
         }

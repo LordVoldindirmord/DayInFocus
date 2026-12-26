@@ -5,7 +5,7 @@ namespace DayInFocus.Domain.Entity
     /// <summary>
     /// Учетная запись пользователя в таблице <c>AspNetUsers</c>.
     /// <para><c>Id</c> – первичный ключ UUID. Поля <c>UserName</c>, <c>NormalizedUserName</c>, <c>Email</c> и <c>NormalizedEmail</c> вмещают до 256 символов каждое.</para>
-    /// <para>В БД уникально заданное значение <c>NormalizedUserName</c>. Уникальность email проверяет ASP.NET Core Identity в приложении.</para>
+    /// <para>В БД уникальны заданные значения <c>NormalizedUserName</c> и <c>NormalizedEmail</c>.</para>
     /// </summary>
     public class UserEntity : IdentityUser<Guid>
     {
@@ -20,6 +20,12 @@ namespace DayInFocus.Domain.Entity
         /// <para>Если дата указана, БД проверяет, что пользователю не менее 6 полных лет.</para>
         /// </summary>
         public DateOnly? BirthDate { get; set; }
+
+        /// <summary>
+        /// Момент завершения первичного выбора тем в UTC. Приложение устанавливает его один раз.
+        /// <para>В БД допускается <c>null</c> до завершения выбора, в том числе у старых аккаунтов.</para>
+        /// </summary>
+        public DateTimeOffset? OnboardingCompletedAt { get; set; }
 
         // ========================= FK =========================
 

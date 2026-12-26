@@ -13,6 +13,8 @@ namespace DayInFocus.Service.Auth.Implementations
 {
     public sealed class IdentityTicketStore : ITicketStore
     {
+        private static readonly object PreviousSessionKey = new();
+
         private readonly IServiceScopeFactory _scopeFactory;
         private readonly IDataProtector _protector;
         private readonly TimeProvider _timeProvider;
@@ -56,6 +58,26 @@ namespace DayInFocus.Service.Auth.Implementations
             );
 
             return session.Id.ToString("N");
+        }
+
+        /// <inheritdoc/>
+        public async Task<string> StoreAsync(
+            AuthenticationTicket ticket,
+            HttpContext httpContext,
+            CancellationToken cancellationToken)
+        {
+            var key = await StoreAsync(
+                ticket,
+                cancellationToken
+            );
+
+            if (httpContext.Items[PreviousSessionKey] is string previousKey)
+                await RemoveAsync(
+                    previousKey,
+                    cancellationToken
+                );
+
+            return key;
         }
 
         /// <inheritdoc/>
@@ -170,6 +192,29 @@ namespace DayInFocus.Service.Auth.Implementations
 
                 return null;
             }
+        }
+
+        /// <inheritdoc/>
+        public Task<AuthenticationTicket?> RetrieveAsync(
+            string key,
+            HttpContext httpContext,
+            CancellationToken cancellationToken)
+        {
+            var endpoint = httpContext.GetEndpoint();
+
+            // Иначе cookie middleware запомнит старый ключ и вызовет RenewAsync даже после
+            // отзыва билета в ValidatePrincipal. Для нового входа всегда нужен StoreAsync.
+            if (endpoint?.Metadata.GetMetadata<NewSessionAttribute>() != null)
+            {
+                httpContext.Items[PreviousSessionKey] = key;
+
+                return Task.FromResult<AuthenticationTicket?>(null);
+            }
+
+            return RetrieveAsync(
+                key,
+                cancellationToken
+            );
         }
 
         /// <inheritdoc/>

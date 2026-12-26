@@ -6,10 +6,11 @@ namespace DayInFocus.DAL.Seeder.Interfaces
     public interface ISeeder
     {
         /// <summary>
-        /// Запускает сидеры для базы данных с уже созданной схемой.
+        /// Создает роли и заполняет пустой каталог тем после применения миграций.
         /// </summary>
         /// <returns>Задача, завершающаяся после выполнения всех сидеров.</returns>
         /// <exception cref="InvalidOperationException">В базе обнаружены лишние роли или Identity не смог создать роль.</exception>
+        /// <exception cref="Exception">Ошибка чтения или сохранения начальных данных.</exception>
         Task SeedAsync();
     }
 }
