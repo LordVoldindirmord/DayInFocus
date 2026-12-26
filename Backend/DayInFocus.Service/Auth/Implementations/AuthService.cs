@@ -46,6 +46,7 @@ namespace DayInFocus.Service.Auth.Implementations
             _emailTemplateBuilder = emailTemplateBuilder;
         }
 
+        /// <inheritdoc/>
         public async Task<InternalResponse<bool>> ConfirmEmailAsync(ConfirmEmailRequest request)
         {
             // Поиск пользователя по Id
@@ -255,6 +256,7 @@ namespace DayInFocus.Service.Auth.Implementations
                 isPasswordReset: false
             );
 
+        /// <inheritdoc/>
         public async Task<InternalResponse<bool>> ResetPasswordAsync(ResetPasswordRequest request)
         {
             // Поиск самого пользователя
@@ -285,6 +287,7 @@ namespace DayInFocus.Service.Auth.Implementations
             return CreatorResponse.Ok(true, "Пароль успешно изменен");
         }
 
+        /// <inheritdoc/>
         public async Task<InternalResponse<bool>> LogoutAsync()
         {
             await _signInService.SignOutAsync();
