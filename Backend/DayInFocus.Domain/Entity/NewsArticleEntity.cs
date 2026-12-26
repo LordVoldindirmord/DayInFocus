@@ -12,6 +12,7 @@ namespace DayInFocus.Domain.Entity
 
         /// <summary>
         /// Внешний идентификатор публикации. При импорте используется вместе с <see cref="NewsSourceId"/> для поиска записи.
+        /// <para>Уникален в БД в пределах источника.</para>
         /// </summary>
         public string ExternalKey { get; set; } = null!;
 

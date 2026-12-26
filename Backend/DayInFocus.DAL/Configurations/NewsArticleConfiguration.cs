@@ -11,6 +11,10 @@ namespace DayInFocus.DAL.Configurations
             builder.HasKey(article => article.Id);
 
             builder
+                .HasIndex(article => new { article.NewsSourceId, article.ExternalKey })
+                .IsUnique();
+
+            builder
                 .Property(article => article.ExternalKey)
                 .IsRequired();
 

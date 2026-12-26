@@ -135,7 +135,8 @@ namespace DayInFocus.DAL.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("NewsSourceId");
+                    b.HasIndex("NewsSourceId", "ExternalKey")
+                        .IsUnique();
 
                     b.ToTable("NewsArticles");
                 });
@@ -168,6 +169,9 @@ namespace DayInFocus.DAL.Migrations
                         .IsRequired()
                         .HasMaxLength(2048)
                         .HasColumnType("character varying(2048)");
+
+                    b.Property<DateTimeOffset?>("LastSuccessfulFetchAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Name")
                         .IsRequired()

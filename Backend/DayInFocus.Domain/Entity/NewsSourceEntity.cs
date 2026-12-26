@@ -22,6 +22,12 @@ namespace DayInFocus.Domain.Entity
         /// </summary>
         public string FeedUrl { get; set; } = null!;
 
+        /// <summary>
+        /// Момент последнего успешного импорта ленты в UTC.
+        /// <para><c>null</c> означает, что время успешного импорта еще не зафиксировано.</para>
+        /// </summary>
+        public DateTimeOffset? LastSuccessfulFetchAt { get; set; }
+
         // ========================= FK =========================
 
         /// <summary>
