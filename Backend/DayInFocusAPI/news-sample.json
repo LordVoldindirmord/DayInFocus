@@ -1,0 +1,32 @@
+[
+  {
+    "id": "14075571-e28e-4e27-b64e-3c7c25c58901",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7901",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144601",
+    "topicName": "Культура",
+    "sourceName": "Комитет по культуре Санкт-Петербурга",
+    "title": "Новогодним подарком для петербургских школьников младших классов стал ледовый спектакль «Щелкунчик»",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_culture/news/324610/",
+    "publishedAt": "2026-12-23T07:56:36Z"
+  },
+  {
+    "id": "14075571-e28e-4e27-b64e-3c7c25c58902",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7902",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144602",
+    "topicName": "Наука и образование",
+    "sourceName": "Комитет по науке и высшей школе",
+    "title": "Тридцать петербургских школьников наградили за первые исследовательские работы",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_science/news/324441/",
+    "publishedAt": "2026-12-17T14:59:10Z"
+  },
+  {
+    "id": "14075571-e28e-4e27-b64e-3c7c25c58903",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7903",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144603",
+    "topicName": "Спорт",
+    "sourceName": "Комитет по физической культуре и спорту",
+    "title": "Дни Санкт-Петербурга в Вологодской области",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_physic/news/318422/",
+    "publishedAt": "2026-07-17T13:19:27Z"
+  }
+]

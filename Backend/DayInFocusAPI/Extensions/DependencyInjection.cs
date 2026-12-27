@@ -13,6 +13,8 @@ using DayInFocus.Service.Entertainment.Implementations;
 using DayInFocus.Service.Entertainment.Interfaces;
 using DayInFocus.Service.Habits.Implementations;
 using DayInFocus.Service.Habits.Interfaces;
+using DayInFocus.Service.News.Implementations;
+using DayInFocus.Service.News.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
@@ -55,7 +57,9 @@ namespace DayInFocusAPI.Extensions
             services.AddScoped<IAccountRepository, AccountRepository>();
             services.AddScoped<IHabitRepository, HabitRepository>();
             services.AddScoped<IEntertainmentRepository, EntertainmentRepository>();
+            services.AddScoped<INewsRepository, NewsRepository>();
             services.AddScoped<ISeedRepository, SeedRepository>();
+            services.AddScoped<INewsImportRepository, NewsImportRepository>();
             services.AddScoped<IUserSessionRepository, UserSessionRepository>();
         }
 
@@ -71,6 +75,16 @@ namespace DayInFocusAPI.Extensions
             services.AddScoped<IAccountService, AccountService>();
             services.AddScoped<IHabitService, HabitService>();
             services.AddScoped<IEntertainmentService, EntertainmentService>();
+            services.AddScoped<INewsService, NewsService>();
+            services.AddSingleton<INewsImporter, NewsImporter>();
+            services.AddHttpClient(
+                nameof(NewsImporter),
+                client =>
+                {
+                    client.Timeout = TimeSpan.FromSeconds(8);
+                    client.MaxResponseContentBufferSize = 4 * 1024 * 1024;
+                }
+            );
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IOnboardingService, OnboardingService>();
             services.AddScoped<ISignInService, SignInService>();
