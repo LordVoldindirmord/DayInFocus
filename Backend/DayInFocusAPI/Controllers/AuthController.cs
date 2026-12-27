@@ -1,7 +1,7 @@
 using DayInFocusAPI.RateLimiting;
 using DayInFocus.Domain.Enum;
 using DayInFocus.Domain.DTO.Request.Auth;
-using DayInFocus.Service.Auth;
+using DayInFocus.Service.Auth.Attributes;
 using DayInFocus.Service.Auth.Interfaces;
 using DayInFocusAPI.Extensions;
 using Microsoft.AspNetCore.Mvc;

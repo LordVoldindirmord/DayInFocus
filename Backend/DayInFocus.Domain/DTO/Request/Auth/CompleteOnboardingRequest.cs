@@ -1,3 +1,4 @@
+using DayInFocus.Domain.Attributes;
 using System.ComponentModel.DataAnnotations;
 
 namespace DayInFocus.Domain.DTO.Request.Auth
@@ -18,6 +19,7 @@ namespace DayInFocus.Domain.DTO.Request.Auth
         /// Идентификаторы выбранных тем. Нужна хотя бы одна существующая тема.
         /// </summary>
         [Required(ErrorMessage = "Укажите выбранные темы")]
+        [TopicIds]
         public required Guid[] TopicIds { get; init; }
     }
 }
