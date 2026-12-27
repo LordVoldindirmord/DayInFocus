@@ -5,6 +5,8 @@ using DayInFocus.DAL.Seeder.Interfaces;
 using DayInFocus.DAL.Seeder.Seeders;
 using DayInFocus.Service.Auth.Implementations;
 using DayInFocus.Service.Auth.Interfaces;
+using DayInFocus.Service.Common.Implementations;
+using DayInFocus.Service.Common.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
@@ -55,6 +57,7 @@ namespace DayInFocusAPI.Extensions
             IConfiguration configuration)
         {
             services.AddHttpContextAccessor();
+            services.AddScoped<IServiceExecutor, ServiceExecutor>();
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IOnboardingService, OnboardingService>();
             services.AddScoped<ISignInService, SignInService>();
