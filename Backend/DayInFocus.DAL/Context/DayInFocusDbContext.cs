@@ -21,6 +21,10 @@ namespace DayInFocus.DAL.Context
 
         public DbSet<TarotDrawEntity> TarotDraws => Set<TarotDrawEntity>();
 
+        public DbSet<InstallationPhraseEntity> InstallationPhrases => Set<InstallationPhraseEntity>();
+
+        public DbSet<HoroscopeEntity> Horoscopes => Set<HoroscopeEntity>();
+
         public DbSet<DailyInstallationEntity> DailyInstallations => Set<DailyInstallationEntity>();
 
         public DbSet<NewsTopic> NewsTopics => Set<NewsTopic>();
