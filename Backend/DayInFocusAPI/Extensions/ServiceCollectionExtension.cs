@@ -1,3 +1,4 @@
+using DayInFocusAPI.Binding;
 using DayInFocus.Domain.ResponseModel;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Cors.Infrastructure;
@@ -18,10 +19,16 @@ namespace DayInFocusAPI.Extensions
         /// </summary>
         public static IServiceCollection AddControllersWithJson(this IServiceCollection services)
         {
-            services.AddControllers().AddJsonOptions(options =>
-            {
-                options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase));
-            });
+            services
+                .AddControllers(options => options.ModelBinderProviders.Insert(
+                    0,
+                    new CalendarDateBinder()
+                ))
+                .AddJsonOptions(options =>
+                {
+                    options.JsonSerializerOptions.Converters.Add(new CalendarDateConverter());
+                    options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase));
+                });
 
             services.AddCustomInvalidModelStateResponse();
 

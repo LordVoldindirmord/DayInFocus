@@ -6,6 +6,7 @@ using DayInFocus.DAL.Seeder.Seeders;
 using DayInFocus.Service.Auth.Implementations;
 using DayInFocus.Service.Auth.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 namespace DayInFocusAPI.Extensions
 {
@@ -34,17 +35,19 @@ namespace DayInFocusAPI.Extensions
             var connectionString = configuration.GetConnectionString("DefaultConnection")
                 ?? throw new InvalidOperationException("Строка подключения DefaultConnection не настроена");
 
-            services.AddDbContext<DayInFocusDbContext>(options => options.UseNpgsql(connectionString));
+            var settings = new NpgsqlConnectionStringBuilder(connectionString) { Timezone = "UTC" };
+
+            services.AddDbContext<DayInFocusDbContext>(options => options.UseNpgsql(settings.ConnectionString));
         }
 
-        /// <summary>Зарегистрировать репозиторий пользовательских сессий.</summary>
+        /// <summary>Зарегистрировать репозитории на время запроса или области импорта.</summary>
         /// <param name="services">Коллекция сервисов приложения.</param>
         private static void AddRepositories(this IServiceCollection services)
         {
             services.AddScoped<IUserSessionRepository, UserSessionRepository>();
         }
 
-        /// <summary>Зарегистрировать сервисы входа, почты и ограничения запросов.</summary>
+        /// <summary>Зарегистрировать сервисы кабинета, импорта, входа и почты.</summary>
         /// <param name="services">Коллекция сервисов приложения.</param>
         /// <param name="configuration">Конфигурация ограничений запросов.</param>
         private static void AddServices(

@@ -3,6 +3,12 @@ using DayInFocusAPI.Extensions;
 using DayInFocusAPI.RateLimiting;
 using Scalar.AspNetCore;
 
+// Крайние календарные даты кабинета являются обычными датами PostgreSQL.
+AppContext.SetSwitch(
+    "Npgsql.DisableDateTimeInfinityConversions",
+    true
+);
+
 // Файловое логирование подключается до сборки и запуска API.
 await WebApplication.RunWithFileLoggingAsync(
     args,
