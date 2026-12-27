@@ -9,6 +9,8 @@ using DayInFocus.Service.Auth.Implementations;
 using DayInFocus.Service.Auth.Interfaces;
 using DayInFocus.Service.Common.Implementations;
 using DayInFocus.Service.Common.Interfaces;
+using DayInFocus.Service.Entertainment.Implementations;
+using DayInFocus.Service.Entertainment.Interfaces;
 using DayInFocus.Service.Habits.Implementations;
 using DayInFocus.Service.Habits.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -52,6 +54,7 @@ namespace DayInFocusAPI.Extensions
         {
             services.AddScoped<IAccountRepository, AccountRepository>();
             services.AddScoped<IHabitRepository, HabitRepository>();
+            services.AddScoped<IEntertainmentRepository, EntertainmentRepository>();
             services.AddScoped<ISeedRepository, SeedRepository>();
             services.AddScoped<IUserSessionRepository, UserSessionRepository>();
         }
@@ -67,6 +70,7 @@ namespace DayInFocusAPI.Extensions
             services.AddScoped<IServiceExecutor, ServiceExecutor>();
             services.AddScoped<IAccountService, AccountService>();
             services.AddScoped<IHabitService, HabitService>();
+            services.AddScoped<IEntertainmentService, EntertainmentService>();
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IOnboardingService, OnboardingService>();
             services.AddScoped<ISignInService, SignInService>();
