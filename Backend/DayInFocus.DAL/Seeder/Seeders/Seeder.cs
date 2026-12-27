@@ -1,17 +1,36 @@
 using DayInFocus.DAL.Seeder.Interfaces;
 
-namespace DayInFocus.DAL.Seeder.Seeders
+namespace DayInFocus.DAL.Seeder.Seeders;
+
+public sealed class Seeder(
+    ITarotCardSeeder tarot,
+    IRoleSeeder roles,
+    INewsCatalogSeeder news,
+    IEntertainmentSeeder entertainment) : ISeeder
 {
-    public class Seeder : ISeeder
+    /// <inheritdoc/>
+    public async Task SeedAsync(CancellationToken cancellationToken = default)
     {
-        private readonly IRoleSeeder _roleSeeder;
+        var operation = $"{nameof(TarotCardSeeder)}.{nameof(tarot.SeedAsync)}";
 
-        public Seeder(IRoleSeeder roleSeeder)
+        try
         {
-            _roleSeeder = roleSeeder;
-        }
+            await tarot.SeedAsync(cancellationToken);
 
-        /// <inheritdoc/>
-        public Task SeedAsync() => _roleSeeder.SeedRoleAsync();
+            operation = $"{nameof(RoleSeeder)}.{nameof(roles.SeedRoleAsync)}";
+            await roles.SeedRoleAsync(cancellationToken);
+
+            operation = $"{nameof(NewsCatalogSeeder)}.{nameof(news.SeedAsync)}";
+            await news.SeedAsync(cancellationToken);
+
+            operation = $"{nameof(EntertainmentSeeder)}.{nameof(entertainment.SeedAsync)}";
+            await entertainment.SeedAsync(cancellationToken);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            // Единственную прикладную запись делает обработчик запуска API.
+            exception.Data[nameof(ISeeder)] = operation;
+            throw;
+        }
     }
 }

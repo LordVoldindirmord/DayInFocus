@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="480" viewBox="0 0 300 480">
+  <title>Колесо Фортуны</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#653447"/><stop offset="1" stop-color="#c66d58"/></linearGradient>
+    <path id="spark" fill="#fff1c8" d="M0 -9L2 -2L7 0L2 2L0 9L-2 2L-7 0L-2 -2Z"/>
+  </defs>
+  <rect width="300" height="480" rx="20" fill="#653447"/>
+  <rect x="14" y="14" width="272" height="452" rx="13" fill="url(#sky)" stroke="#ffdfab"/>
+  <g stroke="#ffdfab" fill="none">
+    <path d="M28 393V172a122 122 0 0 1 244 0V393Z"/>
+    <ellipse cx="150" cy="209" rx="109" ry="133" opacity=".45"/>
+    <path d="M28 341L88 307L185 393H28ZM272 332L210 295L96 393H272Z" fill="#653447"/>
+    <path d="M28 368L88 337L178 393M272 360L210 325L123 393"/>
+    <g transform="translate(150 207)" stroke-width="1.6" stroke-linejoin="round"><circle r="77"/><circle r="67"/><circle r="25" fill="#ffc48b"/><g transform="rotate(0)"><path d="M0 -25V-88M-8 -50L0 -62L8 -50Z"/><circle cy="-88" r="6" fill="#ffdb97"/></g><g transform="rotate(45)"><path d="M0 -25V-88M-8 -50L0 -62L8 -50Z"/><circle cy="-88" r="6" fill="#ffdb97"/></g><g transform="rotate(90)"><path d="M0 -25V-88M-8 -50L0 -62L8 -50Z"/><circle cy="-88" r="6" fill="#ffdb97"/></g><g transform="rotate(135)"><path d="M0 -25V-88M-8 -50L0 -62L8 -50Z"/><circle cy="-88" r="6" fill="#ffdb97"/></g><g transform="rotate(180)"><path d="M0 -25V-88M-8 -50L0 -62L8 -50Z"/><circle cy="-88" r="6" fill="#ffdb97"/></g><g transform="rotate(225)"><path d="M0 -25V-88M-8 -50L0 -62L8 -50Z"/><circle cy="-88" r="6" fill="#ffdb97"/></g><g transform="rotate(270)"><path d="M0 -25V-88M-8 -50L0 -62L8 -50Z"/><circle cy="-88" r="6" fill="#ffdb97"/></g><g transform="rotate(315)"><path d="M0 -25V-88M-8 -50L0 -62L8 -50Z"/><circle cy="-88" r="6" fill="#ffdb97"/></g></g>
+  </g>
+  <use href="#spark" x="48" y="63"/><use href="#spark" x="252" y="63"/>
+  <use href="#spark" x="150" y="360"/><use href="#spark" x="68" y="126"/><use href="#spark" x="232" y="126"/>
+  <g fill="#fff3cd" text-anchor="middle" font-family="Georgia,serif">
+    <text x="150" y="41" font-size="18" letter-spacing="3">X</text>
+    <text x="150" y="435" font-size="21" letter-spacing="1">Колесо Фортуны</text>
+  </g>
+</svg>

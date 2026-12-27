@@ -46,6 +46,7 @@ namespace DayInFocusAPI.Extensions
         /// <param name="services">Коллекция сервисов приложения.</param>
         private static void AddRepositories(this IServiceCollection services)
         {
+            services.AddScoped<ISeedRepository, SeedRepository>();
             services.AddScoped<IUserSessionRepository, UserSessionRepository>();
         }
 
@@ -74,7 +75,10 @@ namespace DayInFocusAPI.Extensions
         /// <param name="services">Коллекция сервисов приложения.</param>
         private static void AddSeeder(this IServiceCollection services)
         {
+            services.AddScoped<IEntertainmentSeeder, EntertainmentSeeder>();
             services.AddScoped<IRoleSeeder, RoleSeeder>();
+            services.AddScoped<ITarotCardSeeder, TarotCardSeeder>();
+            services.AddScoped<INewsCatalogSeeder, NewsCatalogSeeder>();
             services.AddScoped<ISeeder, Seeder>();
         }
     }

@@ -15,7 +15,7 @@ namespace DayInFocusAPI.Extensions
             await using var scope = app.Services.CreateAsyncScope();
             var seeder = scope.ServiceProvider.GetRequiredService<ISeeder>();
 
-            await seeder.SeedAsync();
+            await seeder.SeedAsync(app.Lifetime.ApplicationStopping);
         }
     }
 }

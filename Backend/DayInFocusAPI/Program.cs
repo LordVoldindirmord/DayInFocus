@@ -57,6 +57,7 @@ static async Task<WebApplication> BuildApplicationAsync(WebApplicationBuilder bu
     app.UseMiddleware<AuthRateLimitMiddleware>();
     // Публичная раздача статических файлов из каталога File.
     app.UsePublicStorageFiles();
+    app.UseStaticFiles();
     // Проверка cookie и прав доступа перед вызовом контроллеров.
     app.UseAuthentication();
     app.UseAuthorization();

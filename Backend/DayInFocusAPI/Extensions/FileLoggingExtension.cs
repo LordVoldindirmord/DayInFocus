@@ -1,3 +1,4 @@
+using DayInFocus.DAL.Seeder.Interfaces;
 using DayInFocusAPI.Logging;
 
 namespace DayInFocusAPI.Extensions
@@ -49,7 +50,8 @@ namespace DayInFocusAPI.Extensions
                         .CreateLogger(nameof(Program))
                         .LogCritical(
                             exception,
-                            "Не удалось запустить сервер DayInFocus"
+                            "Не удалось запустить сервер DayInFocus при выполнении операции {OperationName}",
+                            exception.Data[nameof(ISeeder)] as string ?? nameof(Program)
                         );
 
                     throw;

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="480" viewBox="0 0 300 480">
+  <title>Справедливость</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#193850"/><stop offset="1" stop-color="#4f949d"/></linearGradient>
+    <path id="spark" fill="#fff1c8" d="M0 -9L2 -2L7 0L2 2L0 9L-2 2L-7 0L-2 -2Z"/>
+  </defs>
+  <rect width="300" height="480" rx="20" fill="#193850"/>
+  <rect x="14" y="14" width="272" height="452" rx="13" fill="url(#sky)" stroke="#ffdfab"/>
+  <g stroke="#ffdfab" fill="none">
+    <path d="M28 393V172a122 122 0 0 1 244 0V393Z"/>
+    <ellipse cx="150" cy="209" rx="109" ry="133" opacity=".45"/>
+    <path d="M28 341L88 307L185 393H28ZM272 332L210 295L96 393H272Z" fill="#193850"/>
+    <path d="M28 368L88 337L178 393M272 360L210 325L123 393"/>
+    <g transform="translate(150 207)" stroke-width="1.6" stroke-linejoin="round"><path d="M0 -74V74M-35 74H35M-20 66H20M-64 -33H64M-56 -33L-87 26H-25ZM56 -33L25 26H87Z" stroke-width="3"/><path fill="#ffdb97" d="M-87 26A31 24 0 0 0 -25 26ZM25 26A31 24 0 0 0 87 26ZM0 -86L12 -66L0 -44L-12 -66Z"/><circle cy="-33" r="7" fill="#ffdb97"/></g>
+  </g>
+  <use href="#spark" x="48" y="63"/><use href="#spark" x="252" y="63"/>
+  <use href="#spark" x="150" y="360"/><use href="#spark" x="68" y="126"/><use href="#spark" x="232" y="126"/>
+  <g fill="#fff3cd" text-anchor="middle" font-family="Georgia,serif">
+    <text x="150" y="41" font-size="18" letter-spacing="3">XI</text>
+    <text x="150" y="435" font-size="21" letter-spacing="1">Справедливость</text>
+  </g>
+</svg>

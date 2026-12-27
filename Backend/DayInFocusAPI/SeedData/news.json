@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "id": "f59034da-758c-4c12-adaa-b25d7c2d7901",
+      "name": "Культура"
+    },
+    {
+      "id": "f59034da-758c-4c12-adaa-b25d7c2d7902",
+      "name": "Наука и образование"
+    },
+    {
+      "id": "f59034da-758c-4c12-adaa-b25d7c2d7903",
+      "name": "Спорт"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144601",
+      "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7901",
+      "name": "Комитет по культуре Санкт-Петербурга",
+      "feedUrl": "https://www.gov.spb.ru/gov/otrasl/c_culture/news/rss"
+    },
+    {
+      "id": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144602",
+      "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7902",
+      "name": "Комитет по науке и высшей школе",
+      "feedUrl": "https://www.gov.spb.ru/gov/otrasl/c_science/news/rss"
+    },
+    {
+      "id": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144603",
+      "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7903",
+      "name": "Комитет по физической культуре и спорту",
+      "feedUrl": "https://www.gov.spb.ru/gov/otrasl/c_physic/news/rss"
+    }
+  ]
+}

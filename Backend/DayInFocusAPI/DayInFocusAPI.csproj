@@ -21,4 +21,7 @@
     <ProjectReference Include="..\DayInFocus.DAL\DayInFocus.DAL.csproj" />
     <ProjectReference Include="..\DayInFocus.Service\DayInFocus.Service.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Update="SeedData/**/*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

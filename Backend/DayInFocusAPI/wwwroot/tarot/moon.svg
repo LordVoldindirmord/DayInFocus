@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="480" viewBox="0 0 300 480">
+  <title>Луна</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#243462"/><stop offset="1" stop-color="#557ebe"/></linearGradient>
+    <path id="spark" fill="#fff1c8" d="M0 -9L2 -2L7 0L2 2L0 9L-2 2L-7 0L-2 -2Z"/>
+  </defs>
+  <rect width="300" height="480" rx="20" fill="#243462"/>
+  <rect x="14" y="14" width="272" height="452" rx="13" fill="url(#sky)" stroke="#ffdfab"/>
+  <g stroke="#ffdfab" fill="none">
+    <path d="M28 393V172a122 122 0 0 1 244 0V393Z"/>
+    <ellipse cx="150" cy="209" rx="109" ry="133" opacity=".45"/>
+    <path d="M28 341L88 307L185 393H28ZM272 332L210 295L96 393H272Z" fill="#243462"/>
+    <path d="M28 368L88 337L178 393M272 360L210 325L123 393"/>
+    <g transform="translate(150 207)" stroke-width="1.6" stroke-linejoin="round"><path fill="#f3daaa" d="M32 -65A76 76 0 1 0 56 48A67 67 0 0 1 32 -65Z"/><path d="M43 -47l7 25 17 6-17 5-7 25-6-25-18-5 18-6Z" fill="#dafdfa"/><circle cx="-47" cy="12" r="6"/><circle cx="-32" cy="36" r="9"/></g>
+  </g>
+  <use href="#spark" x="48" y="63"/><use href="#spark" x="252" y="63"/>
+  <use href="#spark" x="150" y="360"/><use href="#spark" x="68" y="126"/><use href="#spark" x="232" y="126"/>
+  <g fill="#fff3cd" text-anchor="middle" font-family="Georgia,serif">
+    <text x="150" y="41" font-size="18" letter-spacing="3">XVIII</text>
+    <text x="150" y="435" font-size="21" letter-spacing="1">Луна</text>
+  </g>
+</svg>

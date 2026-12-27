@@ -1,0 +1,12 @@
+[
+  {
+    "id": "47379ed0-0f47-4717-98e8-b98aae9adc01",
+    "name": "admin",
+    "description": "Администратор DayInFocus"
+  },
+  {
+    "id": "47379ed0-0f47-4717-98e8-b98aae9adc02",
+    "name": "user",
+    "description": "Пользователь DayInFocus"
+  }
+]

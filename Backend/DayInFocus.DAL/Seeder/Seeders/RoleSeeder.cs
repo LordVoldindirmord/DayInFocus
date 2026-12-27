@@ -1,64 +1,47 @@
+using DayInFocus.DAL.Interfaces;
 using DayInFocus.DAL.Seeder.Interfaces;
-using DayInFocus.Domain.Entity;
 using DayInFocus.Domain.Enum;
 using DayInFocus.Domain.Extensions;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
+using DayInFocus.Domain.InternalModel.Seed;
+using Microsoft.AspNetCore.Hosting;
 
-namespace DayInFocus.DAL.Seeder.Seeders
+namespace DayInFocus.DAL.Seeder.Seeders;
+
+public sealed class RoleSeeder(
+    ISeedRepository repository,
+    IWebHostEnvironment environment) : IRoleSeeder
 {
-    public class RoleSeeder : IRoleSeeder
+    /// <inheritdoc/>
+    public async Task SeedRoleAsync(CancellationToken cancellationToken = default)
     {
-        private static readonly Dictionary<string, string> ExpectedRoles = new(StringComparer.Ordinal)
-        {
-            [UserRole.Admin.RoleToDbString()] = "Администратор DayInFocus",
-            [UserRole.User.RoleToDbString()] = "Пользователь DayInFocus",
-        };
+        var catalog = await CatalogFile.ReadAsync<RoleDefinition[]>(
+            environment.ContentRootPath,
+            "SeedData/roles.json",
+            cancellationToken
+        );
 
-        private readonly RoleManager<RoleEntity> _roleManager;
+        var requiredNames = Enum
+            .GetValues<UserRole>()
+            .Select(role => role.RoleToDbString())
+            .ToHashSet(StringComparer.Ordinal);
+        var ids = new HashSet<Guid>();
 
-        public RoleSeeder(RoleManager<RoleEntity> roleManager)
-        {
-            _roleManager = roleManager;
-        }
+        CatalogFile.Validate(
+            catalog,
+            "roles.json",
+            role => role.Id != Guid.Empty && ids.Add(role.Id) && requiredNames.Remove(role.Name)
+                && CatalogFile.IsText(
+                    role.Description,
+                    256
+                )
+        );
 
-        /// <inheritdoc/>
-        public async Task SeedRoleAsync()
-        {
-            var existingNames = await _roleManager.Roles
-                .Select(role => role.Name)
-                .ToHashSetAsync(StringComparer.Ordinal);
+        if (requiredNames.Count > 0)
+            throw new InvalidDataException($"roles.json, отсутствует роль {requiredNames.First()}");
 
-            var extraRoles = existingNames
-                .Where(name => name is null || !ExpectedRoles.ContainsKey(name))
-                .Select(name => name ?? "<без имени>")
-                .ToArray();
-
-            if (extraRoles.Length > 0)
-            {
-                throw new InvalidOperationException(
-                    $"Обнаружены лишние роли в БД: {string.Join(", ", extraRoles)}. " +
-                    $"Ожидаемые роли: {string.Join(", ", ExpectedRoles.Keys)}."
-                );
-            }
-
-            foreach (var (name, description) in ExpectedRoles)
-            {
-                if (existingNames.Contains(name))
-                    continue;
-
-                var result = await _roleManager.CreateAsync(new RoleEntity
-                {
-                    Name = name,
-                    RoleDescription = description,
-                });
-
-                if (!result.Succeeded)
-                {
-                    var errors = result.Errors.Select(error => error.Description);
-                    throw new InvalidOperationException($"Не удалось создать роль '{name}': {string.Join("; ", errors)}");
-                }
-            }
-        }
+        await repository.EnsureRolesAsync(
+            catalog,
+            cancellationToken
+        );
     }
 }
