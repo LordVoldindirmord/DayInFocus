@@ -3,6 +3,8 @@ using DayInFocus.DAL.Interfaces;
 using DayInFocus.DAL.Repositories;
 using DayInFocus.DAL.Seeder.Interfaces;
 using DayInFocus.DAL.Seeder.Seeders;
+using DayInFocus.Service.Account.Implementations;
+using DayInFocus.Service.Account.Interfaces;
 using DayInFocus.Service.Auth.Implementations;
 using DayInFocus.Service.Auth.Interfaces;
 using DayInFocus.Service.Common.Implementations;
@@ -46,6 +48,7 @@ namespace DayInFocusAPI.Extensions
         /// <param name="services">Коллекция сервисов приложения.</param>
         private static void AddRepositories(this IServiceCollection services)
         {
+            services.AddScoped<IAccountRepository, AccountRepository>();
             services.AddScoped<ISeedRepository, SeedRepository>();
             services.AddScoped<IUserSessionRepository, UserSessionRepository>();
         }
@@ -59,6 +62,7 @@ namespace DayInFocusAPI.Extensions
         {
             services.AddHttpContextAccessor();
             services.AddScoped<IServiceExecutor, ServiceExecutor>();
+            services.AddScoped<IAccountService, AccountService>();
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IOnboardingService, OnboardingService>();
             services.AddScoped<ISignInService, SignInService>();
