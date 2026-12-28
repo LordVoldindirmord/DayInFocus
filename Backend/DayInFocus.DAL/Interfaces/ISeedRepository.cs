@@ -6,6 +6,13 @@ namespace DayInFocus.DAL.Interfaces;
 /// <summary>Атомарное дополнение справочников при одновременном запуске экземпляров API.</summary>
 public interface ISeedRepository
 {
+    /// <summary>Последовательно применяет миграции EF Core даже при одновременном первом запуске.</summary>
+    /// <param name="cancellationToken">Отмена ожидания или применения миграций.</param>
+    /// <returns>Задача подготовки схемы существующей базы данных.</returns>
+    /// <exception cref="OperationCanceledException">Запрошена отмена.</exception>
+    /// <exception cref="System.Data.Common.DbException">Не удалось подключиться или выполнить миграцию.</exception>
+    Task MigrateAsync(CancellationToken cancellationToken);
+
     /// <summary>Проверяет допустимые роли и сохраняет недостающие через Identity.</summary>
     /// <param name="roles">Полный набор разрешенных ролей.</param>
     /// <param name="cancellationToken">Отмена операции.</param>

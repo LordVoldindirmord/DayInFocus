@@ -14,6 +14,37 @@ public sealed class SeedRepository(
     RoleManager<RoleEntity> manager) : ISeedRepository
 {
     /// <inheritdoc/>
+    public async Task MigrateAsync(CancellationToken cancellationToken)
+    {
+        // До создания таблицы истории у EF еще нет таблицы для блокировки.
+        await db.Database.OpenConnectionAsync(cancellationToken);
+
+        try
+        {
+            await db.Database.ExecuteSqlRawAsync(
+                "SELECT pg_advisory_lock(746239015)",
+                cancellationToken
+            );
+
+            try
+            {
+                await db.Database.MigrateAsync(cancellationToken);
+            }
+            finally
+            {
+                await db.Database.ExecuteSqlRawAsync(
+                    "SELECT pg_advisory_unlock(746239015)",
+                    CancellationToken.None
+                );
+            }
+        }
+        finally
+        {
+            await db.Database.CloseConnectionAsync();
+        }
+    }
+
+    /// <inheritdoc/>
     public async Task EnsureRolesAsync(
         IReadOnlyCollection<RoleDefinition> roles,
         CancellationToken cancellationToken)
