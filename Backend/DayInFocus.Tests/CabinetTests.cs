@@ -1,5 +1,8 @@
 using DayInFocus.DAL.Context;
+using DayInFocus.DAL.Seeder;
 using DayInFocus.DAL.Seeder.Interfaces;
+using DayInFocus.Domain.InternalModel.Tarot;
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
@@ -48,7 +51,6 @@ public sealed class CabinetTests
             .ToArrayAsync();
 
         Assert.Empty(tables);
-        await db.Database.MigrateAsync();
 
         var logDirectory = Directory.CreateTempSubdirectory("dayinfocus-logs-").FullName;
         var previousLogs = Environment.GetEnvironmentVariable("Logging__File__Directory");
@@ -71,6 +73,17 @@ public sealed class CabinetTests
                 using var a = api.Client();
                 using var b = api.Client();
                 await CheckAnonymousAsync(a);
+                await db.Database.ExecuteSqlRawAsync("""
+                    UPDATE "TarotCards" SET "ImageUrl" = substr("ImageUrl", 6)
+                    WHERE "ImageUrl" IN ('/File/tarot/sun.svg', '/File/tarot/moon.svg', '/File/tarot/world.svg',
+                                         '/File/tarot/justice.svg', '/File/tarot/star.svg', '/File/tarot/wheel.svg')
+                    """);
+                await SeedAsync(api);
+                await CheckImagesAsync(
+                    api,
+                    a,
+                    db
+                );
                 using var privateFile = await a.GetAsync("/SeedData/roles.json");
                 Assert.Equal(
                     System.Net.HttpStatusCode.NotFound,
@@ -242,6 +255,102 @@ public sealed class CabinetTests
                 previous
             );
         }
+    }
+
+    /// <summary>Сверяет весь справочник и обе публичные ссылки каждой карты с исходными файлами.</summary>
+    /// <param name="api">Хост с отдельным хранилищем.</param>
+    /// <param name="client">Клиент без авторизации.</param>
+    /// <param name="db">База, созданная при запуске API.</param>
+    /// <returns>Задача проверки JSON, базы, содержимого файлов и типа ответа.</returns>
+    private static async Task CheckImagesAsync(
+        TestApi api,
+        HttpClient client,
+        DayInFocusDbContext db)
+    {
+        var root = Environment.GetEnvironmentVariable("DAYINFOCUS_TEST_CONTENT_ROOT") ?? AppContext.BaseDirectory;
+        var json = await File.ReadAllTextAsync(Path.Combine(
+            root,
+            "wwwroot/tarot/cards.json"
+        ));
+        var catalog = JsonSerializer.Deserialize<TarotCardDefinition[]>(
+            json,
+            JsonSerializerOptions.Web
+        )!;
+        var cards = await db.TarotCards
+            .AsNoTracking()
+            .ToDictionaryAsync(card => card.Id);
+
+        Assert.Equal(
+            catalog.Length,
+            cards.Count
+        );
+
+        var types = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider();
+
+        foreach (var item in catalog)
+        {
+            var card = cards[item.Id];
+
+            Assert.Equal(
+                item.Name,
+                card.Name
+            );
+            Assert.Equal(
+                item.Meaning,
+                card.Meaning
+            );
+            Assert.Equal(
+                "/File/tarot/" + item.Image,
+                card.ImageUrl
+            );
+
+            var bytes = await File.ReadAllBytesAsync(Path.Combine(
+                root,
+                "SeedData/tarot",
+                item.Image
+            ));
+            var urls = new List<string> { card.ImageUrl };
+            var legacy = "/tarot/" + item.Image;
+
+            if (item.Image is "sun.svg" or "moon.svg" or "star.svg" or "world.svg" or "wheel.svg" or "justice.svg")
+                urls.Add(legacy);
+
+            foreach (var url in urls)
+            {
+                using var response = await client.GetAsync(url);
+
+                Assert.Equal(
+                    System.Net.HttpStatusCode.OK,
+                    response.StatusCode
+                );
+                Assert.Equal(
+                    types.Mappings[Path.GetExtension(item.Image)],
+                    response.Content.Headers.ContentType?.MediaType
+                );
+                Assert.Equal(
+                    bytes,
+                    await response.Content.ReadAsByteArrayAsync()
+                );
+            }
+        }
+
+        var storage = api.Services.GetRequiredService<TarotStorage>();
+        await File.WriteAllTextAsync(
+            Path.Combine(
+                storage.RootPath,
+                "probe.txt"
+            ),
+            "public"
+        );
+
+        Assert.Equal(
+            "public",
+            await client.GetStringAsync("/File/probe.txt")
+        );
+        Assert.True(JsonNode.DeepEquals(
+            JsonNode.Parse(json),
+            JsonNode.Parse(await client.GetStringAsync("/tarot/cards.json"))
+        ));
     }
 
     /// <summary>Проверяет защиту до разбора тела и параметров.</summary>
@@ -658,7 +767,12 @@ public sealed class CabinetTests
             .SeedAsync();
 
         Assert.True(await db.TarotCards.CountAsync() >= 3);
-        await db.Database.ExecuteSqlRawAsync("""DELETE FROM "TarotCards" WHERE "Id" <> (SELECT "Id" FROM "TarotCards" LIMIT 1)""");
+        await db.Database.ExecuteSqlRawAsync("""DELETE FROM "TarotCards" WHERE "ImageUrl" <> '/File/tarot/sun.svg'""");
+
+        await db.Database.ExecuteSqlRawAsync("""UPDATE "TarotCards" SET "Meaning" = 'Толкование из БД'""");
+        var savedCard = await db.TarotCards
+            .AsNoTracking()
+            .SingleAsync();
 
         for (var i = 0; i < 2; i++)
         {
@@ -669,6 +783,25 @@ public sealed class CabinetTests
                 new { date = Day },
                 201
             );
+            var card = draw["card"]!;
+
+            Assert.Equal(
+                savedCard.Id,
+                card["id"]!.GetValue<Guid>()
+            );
+            Assert.Equal(
+                savedCard.Name,
+                card["name"]!.ToString()
+            );
+            Assert.Equal(
+                savedCard.Meaning,
+                card["meaning"]!.ToString()
+            );
+            Assert.Equal(
+                savedCard.ImageUrl,
+                card["imageUrl"]!.ToString()
+            );
+
             var roll = await CallAsync(
                 a,
                 Post,
@@ -746,14 +879,6 @@ public sealed class CabinetTests
             8,
             await db.TarotDraws.CountAsync()
         );
-        foreach (var url in await db.TarotCards.Select(card => card.ImageUrl).ToArrayAsync())
-        {
-            using var response = await b.GetAsync(url);
-            Assert.Equal(
-                "image/svg+xml",
-                response.Content.Headers.ContentType?.MediaType
-            );
-        }
     }
 
     /// <summary>Проверяет решения импортера, ранжирование, гонки и откат при отказе записи веса.</summary>
@@ -1162,7 +1287,7 @@ public sealed class CabinetTests
         );
         await db.Database.ExecuteSqlRawAsync("""
             DELETE FROM "TarotCards" WHERE "Id" NOT IN (SELECT "TarotCardId" FROM "TarotDraws");
-            UPDATE "TarotCards" SET "Name" = 'Существующая карта';
+            UPDATE "TarotCards" SET "Name" = 'Существующая карта', "ImageUrl" = substr("ImageUrl", 6);
             DELETE FROM "UserInterests" WHERE "Weight" = 0 AND NOT "IsSelected";
             DELETE FROM "NewsSources" WHERE "FeedUrl" LIKE '%c_science%';
             DELETE FROM "NewsTopics" WHERE "Id" NOT IN (SELECT "NewsTopicId" FROM "NewsSources");
@@ -1181,8 +1306,25 @@ public sealed class CabinetTests
                 4
             )
             .Select(_ => SeedAsync(api)));
+
+        Assert.True(await db.TarotDraws.AllAsync(draw =>
+            draw.TarotCard.Meaning == "Толкование из БД" && draw.TarotCard.ImageUrl.StartsWith("/File/tarot/")));
+
+        await db.Database.ExecuteSqlRawAsync("""
+            UPDATE "TarotCards" SET "ImageUrl" = CASE
+                WHEN "ImageUrl" = '/File/tarot/moon.svg' THEN '/tarot/sun.svg'
+                ELSE '/custom/card.png' END;
+            """);
         await SeedAsync(api);
 
+        Assert.Equal(
+            count - 1,
+            await db.TarotCards.CountAsync(card => card.ImageUrl == "/custom/card.png")
+        );
+        Assert.Equal(
+            1,
+            await db.TarotCards.CountAsync(card => card.ImageUrl == "/tarot/sun.svg")
+        );
         Assert.Equal(
             2,
             await db.Roles.CountAsync()

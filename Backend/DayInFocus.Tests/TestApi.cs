@@ -23,10 +23,18 @@ internal sealed class TestApi(string? catalogRoot = null) : WebApplicationFactor
     {
         builder.UseEnvironment("Testing");
 
-        var root = catalogRoot ?? Environment.GetEnvironmentVariable("DAYINFOCUS_TEST_CONTENT_ROOT");
+        var root = catalogRoot ?? Environment.GetEnvironmentVariable("DAYINFOCUS_TEST_CONTENT_ROOT")
+            ?? AppContext.BaseDirectory;
 
-        if (!string.IsNullOrWhiteSpace(root))
-            builder.UseContentRoot(root);
+        builder.UseContentRoot(root);
+        builder.UseSetting(
+            "Database:ApplyMigrations",
+            "true"
+        );
+        builder.UseSetting(
+            "FileStorage:RootPath",
+            Directory.CreateTempSubdirectory("dayinfocus-files-").FullName
+        );
 
         builder.ConfigureServices(services =>
         {
