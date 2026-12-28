@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="480" viewBox="0 0 300 480">
+  <title>Рыцарь Кубков</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#133a59"/><stop offset="1" stop-color="#43a8ab"/></linearGradient>
+    <path id="spark" fill="#fff1c8" stroke="none" d="M0 -9L2 -2L7 0L2 2L0 9L-2 2L-7 0L-2 -2Z"/>
+    <g id="suit"><path d="M-29 -31H29Q29 7 4 9V26L23 34H-23L-4 26V9Q-29 7 -29 -31Z" fill="#ffcf83" /><path d="M-28 -23H28L25 -12H-25Z" fill="#407995" /><circle cx="0" cy="-18" r="4" fill="#fff3cd" /><path d="M25 -25Q50 -23 20 -3" fill="none" stroke-width="3"/><g transform="scale(-1 1)" ><path d="M25 -25Q50 -23 20 -3" fill="none" stroke-width="3"/></g></g>
+  </defs>
+  <rect width="300" height="480" rx="20" fill="#133a59"/>
+  <rect x="14" y="14" width="272" height="452" rx="13" fill="url(#sky)" stroke="#ffdfab"/>
+  <g stroke="#ffdfab" fill="none">
+    <path d="M28 393V172a122 122 0 0 1 244 0V393Z"/>
+    <ellipse cx="150" cy="209" rx="109" ry="133" opacity=".45"/>
+    <path d="M28 341L88 307L185 393H28ZM272 332L210 295L96 393H272Z" fill="#133a59"/>
+    <path d="M28 368L88 337L178 393M272 360L210 325L123 393"/>
+    <g transform="translate(150 207)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-66 -32L0 -53L66 -32Q70 58 0 98Q-70 58 -66 -32Z" fill="#385060"/><path d="M-56 -27L0 -45L56 -27Q60 52 0 86Q-60 52 -56 -27Z" fill="none"/><path d="M-27 -57Q-80 -79 -12 -101Q-35 -82 7 -80L16 -59Z" fill="#dd9562"/><path d="M-36 -30V-55Q0 -111 36 -55V-30L0 -10Z" fill="#ffcf83"/><path d="M-31 -50L0 -41L31 -50V-40L0 -31L-31 -40Z" fill="#3d3856"/><path d="M-6 -30V-20M6 -30V-20" fill="none" stroke="#562d35" stroke-width="3"/><g transform="translate(0 31) rotate(0) scale(0.78)"><use href="#suit"/></g>
+    </g>
+  </g>
+  <use href="#spark" transform="translate(48 63) scale(1)"/><use href="#spark" transform="translate(252 63) scale(1)"/><use href="#spark" transform="translate(150 360) scale(1)"/><use href="#spark" transform="translate(68 126) scale(1)"/><use href="#spark" transform="translate(232 126) scale(1)"/>
+  <g fill="#fff3cd" text-anchor="middle" font-family="Georgia,serif">
+    <text x="150" y="41" font-size="18" letter-spacing="3">РЫЦАРЬ</text>
+    <text x="150" y="435" font-size="21" letter-spacing="1">Рыцарь Кубков</text>
+  </g>
+</svg>

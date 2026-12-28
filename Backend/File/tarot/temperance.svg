@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="480" viewBox="0 0 300 480">
+  <title>Умеренность</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#194054"/><stop offset="1" stop-color="#55a79e"/></linearGradient>
+    <path id="spark" fill="#fff1c8" stroke="none" d="M0 -9L2 -2L7 0L2 2L0 9L-2 2L-7 0L-2 -2Z"/>
+  </defs>
+  <rect width="300" height="480" rx="20" fill="#194054"/>
+  <rect x="14" y="14" width="272" height="452" rx="13" fill="url(#sky)" stroke="#ffdfab"/>
+  <g stroke="#ffdfab" fill="none">
+    <path d="M28 393V172a122 122 0 0 1 244 0V393Z"/>
+    <ellipse cx="150" cy="209" rx="109" ry="133" opacity=".45"/>
+    <path d="M28 341L88 307L185 393H28ZM272 332L210 295L96 393H272Z" fill="#194054"/>
+    <path d="M28 368L88 337L178 393M272 360L210 325L123 393"/>
+    <g transform="translate(150 207)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(0 -30) rotate(0) scale(0.94)"><path d="M0 0Q25 -45 72 -54Q70 -36 52 -26L62 -27Q60 -13 38 -7L47 -7Q42 8 15 13L4 13Z" fill="#ffcf83"/><path d="M8 3Q44 -28 64 -43M12 7L48 -18M16 10L37 -2" fill="none" stroke="#905136"/></g>
+      <g transform="scale(-1 1)"><g transform="translate(0 -30) rotate(0) scale(0.94)"><path d="M0 0Q25 -45 72 -54Q70 -36 52 -26L62 -27Q60 -13 38 -7L47 -7Q42 8 15 13L4 13Z" fill="#ffcf83"/><path d="M8 3Q44 -28 64 -43M12 7L48 -18M16 10L37 -2" fill="none" stroke="#905136"/></g></g><circle cx="0" cy="-61" r="18" fill="#ffcf83"/><g transform="translate(-38 1) rotate(62) scale(0.81)"><path d="M-29 -31H29Q29 7 4 9V26L23 34H-23L-4 26V9Q-29 7 -29 -31Z" fill="#ffcf83"/><path d="M-28 -23H28L25 -12H-25Z" fill="#407995"/><circle cx="0" cy="-18" r="4" fill="#fff3cd"/><path d="M25 -25Q50 -23 20 -3" fill="none" stroke-width="3"/><g transform="scale(-1 1)"><path d="M25 -25Q50 -23 20 -3" fill="none" stroke-width="3"/></g></g>
+      <g transform="translate(32 61) rotate(13) scale(0.81)"><path d="M-29 -31H29Q29 7 4 9V26L23 34H-23L-4 26V9Q-29 7 -29 -31Z" fill="#ffcf83"/><path d="M-28 -23H28L25 -12H-25Z" fill="#407995"/><circle cx="0" cy="-18" r="4" fill="#fff3cd"/><path d="M25 -25Q50 -23 20 -3" fill="none" stroke-width="3"/><g transform="scale(-1 1)"><path d="M25 -25Q50 -23 20 -3" fill="none" stroke-width="3"/></g></g><path d="M-5 8Q17 5 30 33M-5 13Q15 10 25 36M-5 18Q9 15 19 32" fill="none" stroke-width="3"/><use href="#spark" transform="translate(-50 65) scale(1)"/>
+    </g>
+  </g>
+  <use href="#spark" transform="translate(48 63) scale(1)"/><use href="#spark" transform="translate(252 63) scale(1)"/><use href="#spark" transform="translate(150 360) scale(1)"/><use href="#spark" transform="translate(68 126) scale(1)"/><use href="#spark" transform="translate(232 126) scale(1)"/>
+  <g fill="#fff3cd" text-anchor="middle" font-family="Georgia,serif">
+    <text x="150" y="41" font-size="18" letter-spacing="3">XIV</text>
+    <text x="150" y="435" font-size="21" letter-spacing="1">Умеренность</text>
+  </g>
+</svg>

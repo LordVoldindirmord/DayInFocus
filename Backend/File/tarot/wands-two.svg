@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="480" viewBox="0 0 300 480">
+  <title>Двойка Жезлов</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#702837"/><stop offset="1" stop-color="#df7744"/></linearGradient>
+    <path id="spark" fill="#fff1c8" stroke="none" d="M0 -9L2 -2L7 0L2 2L0 9L-2 2L-7 0L-2 -2Z"/>
+    <g id="suit"><path d="M-5 41L-4 -28L0 -43L4 -28L5 41L0 46Z" fill="#dd9562" /><path d="M-6 28H6M-6 33H6M-5 -24H5" fill="none" stroke-width="3"/><g transform="translate(3 -7) rotate(10) scale(0.72)" ><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83" /><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g><g transform="translate(-3 12) rotate(-77) scale(0.72)" ><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83" /><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g><g transform="translate(0 -31) rotate(0) scale(0.35)" ><path d="M0 53C-53 40 -42 1 -21 -16Q-23 2 -12 7Q-19 -31 8 -58Q6 -27 29 -15Q43 -6 33 12L47 0Q46 41 0 53Z" fill="#dd9562" /><path d="M0 53Q-27 36 -8 12L-7 27Q10 10 5 -10Q38 22 0 53Z" fill="#fff3cd" /></g></g>
+  </defs>
+  <rect width="300" height="480" rx="20" fill="#702837"/>
+  <rect x="14" y="14" width="272" height="452" rx="13" fill="url(#sky)" stroke="#ffdfab"/>
+  <g stroke="#ffdfab" fill="none">
+    <path d="M28 393V172a122 122 0 0 1 244 0V393Z"/>
+    <ellipse cx="150" cy="209" rx="109" ry="133" opacity=".45"/>
+    <path d="M28 341L88 307L185 393H28ZM272 332L210 295L96 393H272Z" fill="#702837"/>
+    <path d="M28 368L88 337L178 393M272 360L210 325L123 393"/>
+    <g transform="translate(150 207)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <g opacity=".45"><path d="M-67 54Q0 -86 67 -54M-67 54Q0 86 67 -54" fill="none"/></g>
+      <g transform="translate(-39 -38) rotate(-16) scale(0.9202)"><use href="#suit"/></g>
+      <g transform="translate(39 38) rotate(16) scale(0.9202)"><use href="#suit"/></g><use href="#spark" transform="translate(0 0) scale(1.05)"/>
+    </g>
+  </g>
+  <use href="#spark" transform="translate(48 63) scale(1)"/><use href="#spark" transform="translate(252 63) scale(1)"/><use href="#spark" transform="translate(150 360) scale(1)"/><use href="#spark" transform="translate(68 126) scale(1)"/><use href="#spark" transform="translate(232 126) scale(1)"/>
+  <g fill="#fff3cd" text-anchor="middle" font-family="Georgia,serif">
+    <text x="150" y="41" font-size="18" letter-spacing="3">II</text>
+    <text x="150" y="435" font-size="21" letter-spacing="1">Двойка Жезлов</text>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="480" viewBox="0 0 300 480">
+  <title>Император</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5d2432"/><stop offset="1" stop-color="#c7693d"/></linearGradient>
+    <path id="spark" fill="#fff1c8" stroke="none" d="M0 -9L2 -2L7 0L2 2L0 9L-2 2L-7 0L-2 -2Z"/>
+  </defs>
+  <rect width="300" height="480" rx="20" fill="#5d2432"/>
+  <rect x="14" y="14" width="272" height="452" rx="13" fill="url(#sky)" stroke="#ffdfab"/>
+  <g stroke="#ffdfab" fill="none">
+    <path d="M28 393V172a122 122 0 0 1 244 0V393Z"/>
+    <ellipse cx="150" cy="209" rx="109" ry="133" opacity=".45"/>
+    <path d="M28 341L88 307L185 393H28ZM272 332L210 295L96 393H272Z" fill="#5d2432"/>
+    <path d="M28 368L88 337L178 393M272 360L210 325L123 393"/>
+    <g transform="translate(150 207)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 -77L46 -53L47 -8L22 23L14 54L0 64Z" fill="#dd9562"/><path d="M33 -44C109 -101 114 38 62 12C26 -6 82 -49 80 -13Q68 -32 62 -11Q90 11 89 -33Q75 -72 40 -29Z" fill="#ffcf83"/><path d="M41 -6L72 23L37 19ZM10 0L36 -11L21 6Z" fill="#fff3cd"/><path d="M7 39L14 40L9 47Z" fill="#643435"/><g transform="scale(-1 1)"><path d="M0 -77L46 -53L47 -8L22 23L14 54L0 64Z" fill="#dd9562"/><path d="M33 -44C109 -101 114 38 62 12C26 -6 82 -49 80 -13Q68 -32 62 -11Q90 11 89 -33Q75 -72 40 -29Z" fill="#ffcf83"/><path d="M41 -6L72 23L37 19ZM10 0L36 -11L21 6Z" fill="#fff3cd"/><path d="M7 39L14 40L9 47Z" fill="#643435"/></g>
+      <g transform="translate(0 -67) rotate(0) scale(0.75)"><path d="M-54 -18L-29 1L-14 -14L0 -35L14 -14L29 1L54 -18L40 25H-40Z" fill="#ffcf83"/><path d="M-41 18H41M-43 11H43M0 -21L8 -5L0 6L-8 -5Z" fill="#8a4533"/><circle cx="54" cy="-19" r="4" fill="#fff3cd"/><g transform="scale(-1 1)"><circle cx="54" cy="-19" r="4" fill="#fff3cd"/></g><circle cx="0" cy="-37" r="4" fill="#fff3cd"/></g><path d="M0 -33L10 -14L0 17L-10 -14Z" fill="#ffcf83"/><path d="M-36 78H36M-56 88H56" fill="none" stroke-width="4"/>
+    </g>
+  </g>
+  <use href="#spark" transform="translate(48 63) scale(1)"/><use href="#spark" transform="translate(252 63) scale(1)"/><use href="#spark" transform="translate(150 360) scale(1)"/><use href="#spark" transform="translate(68 126) scale(1)"/><use href="#spark" transform="translate(232 126) scale(1)"/>
+  <g fill="#fff3cd" text-anchor="middle" font-family="Georgia,serif">
+    <text x="150" y="41" font-size="18" letter-spacing="3">IV</text>
+    <text x="150" y="435" font-size="21" letter-spacing="1">Император</text>
+  </g>
+</svg>

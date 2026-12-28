@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="480" viewBox="0 0 300 480">
+  <title>Королева Жезлов</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#702837"/><stop offset="1" stop-color="#df7744"/></linearGradient>
+    <path id="spark" fill="#fff1c8" stroke="none" d="M0 -9L2 -2L7 0L2 2L0 9L-2 2L-7 0L-2 -2Z"/>
+    <g id="suit"><path d="M-5 41L-4 -28L0 -43L4 -28L5 41L0 46Z" fill="#dd9562" /><path d="M-6 28H6M-6 33H6M-5 -24H5" fill="none" stroke-width="3"/><g transform="translate(3 -7) rotate(10) scale(0.72)" ><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83" /><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g><g transform="translate(-3 12) rotate(-77) scale(0.72)" ><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83" /><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g><g transform="translate(0 -31) rotate(0) scale(0.35)" ><path d="M0 53C-53 40 -42 1 -21 -16Q-23 2 -12 7Q-19 -31 8 -58Q6 -27 29 -15Q43 -6 33 12L47 0Q46 41 0 53Z" fill="#dd9562" /><path d="M0 53Q-27 36 -8 12L-7 27Q10 10 5 -10Q38 22 0 53Z" fill="#fff3cd" /></g></g>
+  </defs>
+  <rect width="300" height="480" rx="20" fill="#702837"/>
+  <rect x="14" y="14" width="272" height="452" rx="13" fill="url(#sky)" stroke="#ffdfab"/>
+  <g stroke="#ffdfab" fill="none">
+    <path d="M28 393V172a122 122 0 0 1 244 0V393Z"/>
+    <ellipse cx="150" cy="209" rx="109" ry="133" opacity=".45"/>
+    <path d="M28 341L88 307L185 393H28ZM272 332L210 295L96 393H272Z" fill="#702837"/>
+    <path d="M28 368L88 337L178 393M272 360L210 325L123 393"/>
+    <g transform="translate(150 207)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M22 98Q97 66 84 -31" fill="none"/><g transform="translate(34 91) rotate(10) scale(0.47)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(47.11240984048972 73) rotate(3) scale(0.47)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(59.409553546022764 55) rotate(-4) scale(0.47)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(70.12685428123672 37) rotate(-11) scale(0.47)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(78.5979621948185 19) rotate(-18) scale(0.47)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(84.29618482584607 1) rotate(-25) scale(0.47)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(86.86723429001489 -17) rotate(-32) scale(0.47)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(35 91) rotate(77) scale(0.46)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(48.11240984048972 73) rotate(70) scale(0.46)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(60.409553546022764 55) rotate(63) scale(0.46)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(71.12685428123672 37) rotate(56) scale(0.46)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(79.5979621948185 19) rotate(49) scale(0.46)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(85.29618482584607 1) rotate(42) scale(0.46)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="scale(-1 1)"><path d="M22 98Q97 66 84 -31" fill="none"/><g transform="translate(34 91) rotate(10) scale(0.47)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(47.11240984048972 73) rotate(3) scale(0.47)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(59.409553546022764 55) rotate(-4) scale(0.47)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(70.12685428123672 37) rotate(-11) scale(0.47)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(78.5979621948185 19) rotate(-18) scale(0.47)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(84.29618482584607 1) rotate(-25) scale(0.47)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(86.86723429001489 -17) rotate(-32) scale(0.47)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(35 91) rotate(77) scale(0.46)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(48.11240984048972 73) rotate(70) scale(0.46)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(60.409553546022764 55) rotate(63) scale(0.46)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(71.12685428123672 37) rotate(56) scale(0.46)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(79.5979621948185 19) rotate(49) scale(0.46)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="translate(85.29618482584607 1) rotate(42) scale(0.46)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g></g>
+      <g transform="translate(0 -69) rotate(0) scale(0.97)"><path d="M-54 -18L-29 1L-14 -14L0 -35L14 -14L29 1L54 -18L40 25H-40Z" fill="#ffcf83"/><path d="M-41 18H41M-43 11H43M0 -21L8 -5L0 6L-8 -5Z" fill="#8a4533"/><circle cx="54" cy="-19" r="4" fill="#fff3cd"/><g transform="scale(-1 1)"><circle cx="54" cy="-19" r="4" fill="#fff3cd"/></g><circle cx="0" cy="-37" r="4" fill="#fff3cd"/></g>
+      <g transform="translate(0 11) rotate(0) scale(1.34)"><path d="M-40 -32A51 51 0 1 0 40 -32Q48 27 0 29Q-48 27 -40 -32Z" fill="#ffcf83"/></g><use href="#spark" transform="translate(0 87) scale(1)"/><g transform="translate(0 9) rotate(0) scale(0.67)"><use href="#suit"/></g>
+    </g>
+  </g>
+  <use href="#spark" transform="translate(48 63) scale(1)"/><use href="#spark" transform="translate(252 63) scale(1)"/><use href="#spark" transform="translate(150 360) scale(1)"/><use href="#spark" transform="translate(68 126) scale(1)"/><use href="#spark" transform="translate(232 126) scale(1)"/>
+  <g fill="#fff3cd" text-anchor="middle" font-family="Georgia,serif">
+    <text x="150" y="41" font-size="18" letter-spacing="3">КОРОЛЕВА</text>
+    <text x="150" y="435" font-size="19" letter-spacing="1">Королева Жезлов</text>
+  </g>
+</svg>

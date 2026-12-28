@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="480" viewBox="0 0 300 480">
+  <title>Влюбленные</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7c3054"/><stop offset="1" stop-color="#de8266"/></linearGradient>
+    <path id="spark" fill="#fff1c8" stroke="none" d="M0 -9L2 -2L7 0L2 2L0 9L-2 2L-7 0L-2 -2Z"/>
+  </defs>
+  <rect width="300" height="480" rx="20" fill="#7c3054"/>
+  <rect x="14" y="14" width="272" height="452" rx="13" fill="url(#sky)" stroke="#ffdfab"/>
+  <g stroke="#ffdfab" fill="none">
+    <path d="M28 393V172a122 122 0 0 1 244 0V393Z"/>
+    <ellipse cx="150" cy="209" rx="109" ry="133" opacity=".45"/>
+    <path d="M28 341L88 307L185 393H28ZM272 332L210 295L96 393H272Z" fill="#7c3054"/>
+    <path d="M28 368L88 337L178 393M272 360L210 325L123 393"/>
+    <g transform="translate(150 207)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(8 -7) rotate(0) scale(1)"><path d="M0 0Q25 -45 72 -54Q70 -36 52 -26L62 -27Q60 -13 38 -7L47 -7Q42 8 15 13L4 13Z" fill="#ffcf83"/><path d="M8 3Q44 -28 64 -43M12 7L48 -18M16 10L37 -2" fill="none" stroke="#905136"/></g>
+      <g transform="scale(-1 1)"><g transform="translate(8 -7) rotate(0) scale(1)"><path d="M0 0Q25 -45 72 -54Q70 -36 52 -26L62 -27Q60 -13 38 -7L47 -7Q42 8 15 13L4 13Z" fill="#ffcf83"/><path d="M8 3Q44 -28 64 -43M12 7L48 -18M16 10L37 -2" fill="none" stroke="#905136"/></g></g><circle cx="30" cy="25" r="38" fill="none"/><g transform="scale(-1 1)"><circle cx="30" cy="25" r="38" fill="none"/></g><path d="M0 67C-12 53 -61 19 -38 -3Q-19 -18 0 2Q19 -18 38 -3C61 19 12 53 0 67Z" fill="#dd9562"/><circle cx="0" cy="-65" r="15" fill="#ffcf83"/><g transform="rotate(0)"><use href="#spark" transform="translate(0 -65) scale(1.1)"/></g><use href="#spark" transform="translate(0 89) scale(1.1)"/><use href="#spark" transform="translate(36 -76) scale(0.8)"/><g transform="scale(-1 1)"><use href="#spark" transform="translate(36 -76) scale(0.8)"/></g>
+    </g>
+  </g>
+  <use href="#spark" transform="translate(48 63) scale(1)"/><use href="#spark" transform="translate(252 63) scale(1)"/><use href="#spark" transform="translate(150 360) scale(1)"/><use href="#spark" transform="translate(68 126) scale(1)"/><use href="#spark" transform="translate(232 126) scale(1)"/>
+  <g fill="#fff3cd" text-anchor="middle" font-family="Georgia,serif">
+    <text x="150" y="41" font-size="18" letter-spacing="3">VI</text>
+    <text x="150" y="435" font-size="21" letter-spacing="1">Влюбленные</text>
+  </g>
+</svg>

@@ -73,11 +73,19 @@ public sealed class CabinetTests
                 using var a = api.Client();
                 using var b = api.Client();
                 await CheckAnonymousAsync(a);
+
+                // Обновление прежней колоды из шести карт с исходными ссылками.
                 await db.Database.ExecuteSqlRawAsync("""
-                    UPDATE "TarotCards" SET "ImageUrl" = substr("ImageUrl", 6)
-                    WHERE "ImageUrl" IN ('/File/tarot/sun.svg', '/File/tarot/moon.svg', '/File/tarot/world.svg',
-                                         '/File/tarot/justice.svg', '/File/tarot/star.svg', '/File/tarot/wheel.svg')
+                    DELETE FROM "TarotCards"
+                    WHERE "ImageUrl" NOT IN ('/File/tarot/sun.svg', '/File/tarot/moon.svg', '/File/tarot/world.svg',
+                                             '/File/tarot/justice.svg', '/File/tarot/star.svg', '/File/tarot/wheel.svg');
+                    UPDATE "TarotCards" SET "ImageUrl" = substr("ImageUrl", 6);
                     """);
+                Assert.Equal(
+                    6,
+                    await db.TarotCards.CountAsync()
+                );
+
                 await SeedAsync(api);
                 await CheckImagesAsync(
                     api,

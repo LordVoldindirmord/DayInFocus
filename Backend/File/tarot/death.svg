@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="480" viewBox="0 0 300 480">
+  <title>Смерть</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#302742"/><stop offset="1" stop-color="#754960"/></linearGradient>
+    <path id="spark" fill="#fff1c8" stroke="none" d="M0 -9L2 -2L7 0L2 2L0 9L-2 2L-7 0L-2 -2Z"/>
+  </defs>
+  <rect width="300" height="480" rx="20" fill="#302742"/>
+  <rect x="14" y="14" width="272" height="452" rx="13" fill="url(#sky)" stroke="#ffdfab"/>
+  <g stroke="#ffdfab" fill="none">
+    <path d="M28 393V172a122 122 0 0 1 244 0V393Z"/>
+    <ellipse cx="150" cy="209" rx="109" ry="133" opacity=".45"/>
+    <path d="M28 341L88 307L185 393H28ZM272 332L210 295L96 393H272Z" fill="#302742"/>
+    <path d="M28 368L88 337L178 393M272 360L210 325L123 393"/>
+    <g transform="translate(150 207)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(0 -22) rotate(0) scale(1)"><path d="M-38 22C-92 -81 92 -81 38 22L25 25L21 50H-21L-25 25Z" fill="#fff3cd"/><circle cx="22" cy="0" r="12" fill="#442d46"/><path d="M6 36V49M15 36V49" fill="none" stroke="#442d46"/><g transform="scale(-1 1)"><circle cx="22" cy="0" r="12" fill="#442d46"/><path d="M6 36V49M15 36V49" fill="none" stroke="#442d46"/></g><path d="M0 10L-7 26H7Z" fill="#442d46"/></g>
+      <g transform="translate(18 77) rotate(27) scale(1.13)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g>
+      <g transform="scale(-1 1)"><g transform="translate(18 77) rotate(27) scale(1.13)"><path d="M0 0Q-7 -26 22 -32Q27 -10 0 0Z" fill="#ffcf83"/><path d="M0 0L17 -26" fill="none" stroke="#714430" stroke-width="1"/></g></g>
+      <g transform="translate(0 69) rotate(0) scale(0.65)"><g transform="rotate(0)"><path d="M0 0Q-38 -32 0 -46Q38 -32 0 0Z" fill="#dd9562"/></g>
+      <g transform="rotate(60)"><path d="M0 0Q-38 -32 0 -46Q38 -32 0 0Z" fill="#dd9562"/></g>
+      <g transform="rotate(120)"><path d="M0 0Q-38 -32 0 -46Q38 -32 0 0Z" fill="#dd9562"/></g>
+      <g transform="rotate(180)"><path d="M0 0Q-38 -32 0 -46Q38 -32 0 0Z" fill="#dd9562"/></g>
+      <g transform="rotate(240)"><path d="M0 0Q-38 -32 0 -46Q38 -32 0 0Z" fill="#dd9562"/></g>
+      <g transform="rotate(300)"><path d="M0 0Q-38 -32 0 -46Q38 -32 0 0Z" fill="#dd9562"/></g><circle cx="0" cy="0" r="10" fill="#ffcf83"/></g><use href="#spark" transform="translate(63 -53) scale(1)"/><g transform="scale(-1 1)"><use href="#spark" transform="translate(63 -53) scale(1)"/></g>
+    </g>
+  </g>
+  <use href="#spark" transform="translate(48 63) scale(1)"/><use href="#spark" transform="translate(252 63) scale(1)"/><use href="#spark" transform="translate(150 360) scale(1)"/><use href="#spark" transform="translate(68 126) scale(1)"/><use href="#spark" transform="translate(232 126) scale(1)"/>
+  <g fill="#fff3cd" text-anchor="middle" font-family="Georgia,serif">
+    <text x="150" y="41" font-size="18" letter-spacing="3">XIII</text>
+    <text x="150" y="435" font-size="21" letter-spacing="1">Смерть</text>
+  </g>
+</svg>

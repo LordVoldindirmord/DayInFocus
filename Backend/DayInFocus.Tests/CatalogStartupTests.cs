@@ -9,13 +9,24 @@ internal static class CatalogStartupTests
 {
     internal static async Task CheckAsync(DayInFocusDbContext db)
     {
+        const string catalog = "wwwroot/tarot/cards.json";
+        var root = Environment.GetEnvironmentVariable("DAYINFOCUS_TEST_CONTENT_ROOT") ?? AppContext.BaseDirectory;
+        var json = await File.ReadAllTextAsync(Path.Combine(
+            root,
+            catalog
+        ));
+        var cards = JsonNode
+            .Parse(json)!
+            .AsArray();
+        var last = cards.Count - 1;
+
         // Порядок соответствует запуску. Исправные предшествующие каталоги могут быть уже заполнены.
         await RejectAsync(
-            "wwwroot/tarot/cards.json",
+            catalog,
             "TarotCardSeeder.SeedAsync",
             null,
-            "[5]",
-            "justice.svg"
+            $"[{last}]",
+            cards[last]!["image"]!.ToString()
         );
         Assert.False(await db.TarotCards.AnyAsync());
 

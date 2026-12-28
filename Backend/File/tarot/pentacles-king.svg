@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="480" viewBox="0 0 300 480">
+  <title>Король Пентаклей</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#174036"/><stop offset="1" stop-color="#87a45f"/></linearGradient>
+    <path id="spark" fill="#fff1c8" stroke="none" d="M0 -9L2 -2L7 0L2 2L0 9L-2 2L-7 0L-2 -2Z"/>
+    <g id="suit"><circle cx="0" cy="0" r="35" fill="#ffcf83" /><circle cx="0" cy="0" r="29" fill="#275448" /><path d="M0 -26L15 21L-25 -8H25L-15 21Z" fill="#ffcf83" /><circle cx="0" cy="0" r="6" fill="#a66836" /></g>
+  </defs>
+  <rect width="300" height="480" rx="20" fill="#174036"/>
+  <rect x="14" y="14" width="272" height="452" rx="13" fill="url(#sky)" stroke="#ffdfab"/>
+  <g stroke="#ffdfab" fill="none">
+    <path d="M28 393V172a122 122 0 0 1 244 0V393Z"/>
+    <ellipse cx="150" cy="209" rx="109" ry="133" opacity=".45"/>
+    <path d="M28 341L88 307L185 393H28ZM272 332L210 295L96 393H272Z" fill="#174036"/>
+    <path d="M28 368L88 337L178 393M272 360L210 325L123 393"/>
+    <g transform="translate(150 207)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(0 -64) rotate(0) scale(1.13)"><path d="M-54 -18L-29 1L-14 -14L0 -35L14 -14L29 1L54 -18L40 25H-40Z" fill="#ffcf83"/><path d="M-41 18H41M-43 11H43M0 -21L8 -5L0 6L-8 -5Z" fill="#8a4533"/><circle cx="54" cy="-19" r="4" fill="#fff3cd"/><g transform="scale(-1 1)"><circle cx="54" cy="-19" r="4" fill="#fff3cd"/></g><circle cx="0" cy="-37" r="4" fill="#fff3cd"/></g>
+      <g transform="translate(0 28) rotate(0) scale(1)"><g transform="rotate(0)"><path d="M0 -50L5 -57L0 -73L-5 -57Z" fill="#ffcf83"/></g>
+      <g transform="rotate(22.5)"><path d="M0 -50L5 -57L0 -73L-5 -57Z" fill="#ffcf83"/></g>
+      <g transform="rotate(45)"><path d="M0 -50L5 -57L0 -73L-5 -57Z" fill="#ffcf83"/></g>
+      <g transform="rotate(67.5)"><path d="M0 -50L5 -57L0 -73L-5 -57Z" fill="#ffcf83"/></g>
+      <g transform="rotate(90)"><path d="M0 -50L5 -57L0 -73L-5 -57Z" fill="#ffcf83"/></g>
+      <g transform="rotate(112.5)"><path d="M0 -50L5 -57L0 -73L-5 -57Z" fill="#ffcf83"/></g>
+      <g transform="rotate(135)"><path d="M0 -50L5 -57L0 -73L-5 -57Z" fill="#ffcf83"/></g>
+      <g transform="rotate(157.5)"><path d="M0 -50L5 -57L0 -73L-5 -57Z" fill="#ffcf83"/></g>
+      <g transform="rotate(180)"><path d="M0 -50L5 -57L0 -73L-5 -57Z" fill="#ffcf83"/></g>
+      <g transform="rotate(202.5)"><path d="M0 -50L5 -57L0 -73L-5 -57Z" fill="#ffcf83"/></g>
+      <g transform="rotate(225)"><path d="M0 -50L5 -57L0 -73L-5 -57Z" fill="#ffcf83"/></g>
+      <g transform="rotate(247.5)"><path d="M0 -50L5 -57L0 -73L-5 -57Z" fill="#ffcf83"/></g>
+      <g transform="rotate(270)"><path d="M0 -50L5 -57L0 -73L-5 -57Z" fill="#ffcf83"/></g>
+      <g transform="rotate(292.5)"><path d="M0 -50L5 -57L0 -73L-5 -57Z" fill="#ffcf83"/></g>
+      <g transform="rotate(315)"><path d="M0 -50L5 -57L0 -73L-5 -57Z" fill="#ffcf83"/></g>
+      <g transform="rotate(337.5)"><path d="M0 -50L5 -57L0 -73L-5 -57Z" fill="#ffcf83"/></g><circle cx="0" cy="0" r="50" fill="none"/></g>
+      <g transform="translate(0 28) rotate(0) scale(0.78)"><use href="#suit"/></g>
+    </g>
+  </g>
+  <use href="#spark" transform="translate(48 63) scale(1)"/><use href="#spark" transform="translate(252 63) scale(1)"/><use href="#spark" transform="translate(150 360) scale(1)"/><use href="#spark" transform="translate(68 126) scale(1)"/><use href="#spark" transform="translate(232 126) scale(1)"/>
+  <g fill="#fff3cd" text-anchor="middle" font-family="Georgia,serif">
+    <text x="150" y="41" font-size="18" letter-spacing="3">КОРОЛЬ</text>
+    <text x="150" y="435" font-size="19" letter-spacing="1">Король Пентаклей</text>
+  </g>
+</svg>

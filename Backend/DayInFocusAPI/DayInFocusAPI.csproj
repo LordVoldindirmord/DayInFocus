@@ -24,6 +24,16 @@
   <ItemGroup>
     <!-- Только штатные файлы. Содержимое пользовательского хранилища не публикуется. -->
     <TarotImage Include="sun.svg;moon.svg;star.svg;world.svg;wheel.svg;justice.svg" />
+    <TarotImage Include="fool.svg;magician.svg;high-priestess.svg;empress.svg;emperor.svg;hierophant.svg;lovers.svg;chariot.svg" />
+    <TarotImage Include="strength.svg;hermit.svg;hanged-man.svg;death.svg;temperance.svg;devil.svg;tower.svg;judgement.svg" />
+    <TarotImage Include="wands-ace.svg;wands-two.svg;wands-three.svg;wands-four.svg;wands-five.svg;wands-six.svg;wands-seven.svg" />
+    <TarotImage Include="wands-eight.svg;wands-nine.svg;wands-ten.svg;wands-page.svg;wands-knight.svg;wands-queen.svg;wands-king.svg" />
+    <TarotImage Include="cups-ace.svg;cups-two.svg;cups-three.svg;cups-four.svg;cups-five.svg;cups-six.svg;cups-seven.svg" />
+    <TarotImage Include="cups-eight.svg;cups-nine.svg;cups-ten.svg;cups-page.svg;cups-knight.svg;cups-queen.svg;cups-king.svg" />
+    <TarotImage Include="swords-ace.svg;swords-two.svg;swords-three.svg;swords-four.svg;swords-five.svg;swords-six.svg;swords-seven.svg" />
+    <TarotImage Include="swords-eight.svg;swords-nine.svg;swords-ten.svg;swords-page.svg;swords-knight.svg;swords-queen.svg;swords-king.svg" />
+    <TarotImage Include="pentacles-ace.svg;pentacles-two.svg;pentacles-three.svg;pentacles-four.svg;pentacles-five.svg;pentacles-six.svg;pentacles-seven.svg" />
+    <TarotImage Include="pentacles-eight.svg;pentacles-nine.svg;pentacles-ten.svg;pentacles-page.svg;pentacles-knight.svg;pentacles-queen.svg;pentacles-king.svg" />
     <Content Include="@(TarotImage->'../File/tarot/%(Identity)')" Link="SeedData/tarot/%(Filename)%(Extension)"
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Update="SeedData/**/*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

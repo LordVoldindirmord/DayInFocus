@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="480" viewBox="0 0 300 480">
+  <title>Маг</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#492755"/><stop offset="1" stop-color="#b25a73"/></linearGradient>
+    <path id="spark" fill="#fff1c8" stroke="none" d="M0 -9L2 -2L7 0L2 2L0 9L-2 2L-7 0L-2 -2Z"/>
+  </defs>
+  <rect width="300" height="480" rx="20" fill="#492755"/>
+  <rect x="14" y="14" width="272" height="452" rx="13" fill="url(#sky)" stroke="#ffdfab"/>
+  <g stroke="#ffdfab" fill="none">
+    <path d="M28 393V172a122 122 0 0 1 244 0V393Z"/>
+    <ellipse cx="150" cy="209" rx="109" ry="133" opacity=".45"/>
+    <path d="M28 341L88 307L185 393H28ZM272 332L210 295L96 393H272Z" fill="#492755"/>
+    <path d="M28 368L88 337L178 393M272 360L210 325L123 393"/>
+    <g transform="translate(150 207)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 -41C-84 -131 -84 32 0 -41S84 32 0 -41" fill="none" stroke-width="5"/><path d="M-59 69L51 -27" fill="none" stroke-width="9"/><path d="M-59 69L51 -27" fill="none" stroke="#b56444" stroke-width="4"/><use href="#spark" transform="translate(56 -32) scale(2.1)"/><use href="#spark" transform="translate(-62 73) scale(1.4)"/><use href="#spark" transform="translate(58 41) scale(1)"/><use href="#spark" transform="translate(-58 7) scale(1)"/><circle cx="0" cy="20" r="36" fill="none"/><path d="M35 72L43 83L51 72L43 61Z" fill="#ffcf83"/><g transform="scale(-1 1)"><path d="M35 72L43 83L51 72L43 61Z" fill="#ffcf83"/></g>
+    </g>
+  </g>
+  <use href="#spark" transform="translate(48 63) scale(1)"/><use href="#spark" transform="translate(252 63) scale(1)"/><use href="#spark" transform="translate(150 360) scale(1)"/><use href="#spark" transform="translate(68 126) scale(1)"/><use href="#spark" transform="translate(232 126) scale(1)"/>
+  <g fill="#fff3cd" text-anchor="middle" font-family="Georgia,serif">
+    <text x="150" y="41" font-size="18" letter-spacing="3">I</text>
+    <text x="150" y="435" font-size="21" letter-spacing="1">Маг</text>
+  </g>
+</svg>
