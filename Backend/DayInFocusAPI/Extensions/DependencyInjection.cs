@@ -1,6 +1,7 @@
 using DayInFocus.DAL.Context;
 using DayInFocus.DAL.Interfaces;
 using DayInFocus.DAL.Repositories;
+using DayInFocus.DAL.Seeder;
 using DayInFocus.DAL.Seeder.Interfaces;
 using DayInFocus.DAL.Seeder.Seeders;
 using DayInFocus.Service.Account.Implementations;
@@ -103,6 +104,7 @@ namespace DayInFocusAPI.Extensions
         {
             services.AddScoped<IEntertainmentSeeder, EntertainmentSeeder>();
             services.AddScoped<IRoleSeeder, RoleSeeder>();
+            services.AddSingleton<TarotStorage>();
             services.AddScoped<ITarotCardSeeder, TarotCardSeeder>();
             services.AddScoped<INewsCatalogSeeder, NewsCatalogSeeder>();
             services.AddScoped<ISeeder, Seeder>();

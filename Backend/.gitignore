@@ -363,4 +363,12 @@ MigrationBackup/
 FodyWeavers.xsd
 
 # Local public files
-/File/
+/File/*
+!/File/tarot/
+/File/tarot/*
+!/File/tarot/sun.svg
+!/File/tarot/moon.svg
+!/File/tarot/star.svg
+!/File/tarot/world.svg
+!/File/tarot/wheel.svg
+!/File/tarot/justice.svg

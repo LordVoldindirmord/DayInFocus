@@ -13,8 +13,9 @@ internal static class CatalogStartupTests
         await RejectAsync(
             "wwwroot/tarot/cards.json",
             "TarotCardSeeder.SeedAsync",
-            json => json[5]!["image"] = "missing.svg",
-            "[5]"
+            null,
+            "[5]",
+            "justice.svg"
         );
         Assert.False(await db.TarotCards.AnyAsync());
 
@@ -48,21 +49,23 @@ internal static class CatalogStartupTests
     /// <summary>Проверяет остановку хоста на ошибке в отдельной копии каталога.</summary>
     /// <param name="file">Путь относительно корня приложения.</param>
     /// <param name="operation">Имя обязательного сидера.</param>
-    /// <param name="corrupt">Изменение последней записи в тестовой копии.</param>
+    /// <param name="corrupt">Изменение тестовой копии или null для исходного JSON.</param>
     /// <param name="index">Позиция поврежденной записи в диагностике.</param>
+    /// <param name="omit">Имя изображения, которое не попадет в копию.</param>
     /// <returns>Задача проверки исключения и журнала запуска.</returns>
     private static async Task RejectAsync(
         string file,
         string operation,
-        Action<JsonNode> corrupt,
-        string index)
+        Action<JsonNode>? corrupt,
+        string index,
+        string? omit = null)
     {
         var root = Directory.CreateTempSubdirectory("dayinfocus-catalog-").FullName;
 
         var sourceRoot = Environment.GetEnvironmentVariable("DAYINFOCUS_TEST_CONTENT_ROOT")
             ?? AppContext.BaseDirectory;
 
-        foreach (var folder in new[] { "wwwroot/tarot", "SeedData" })
+        foreach (var folder in new[] { "wwwroot/tarot", "SeedData", "SeedData/tarot" })
         {
             var source = Path.Combine(
                 sourceRoot,
@@ -75,6 +78,10 @@ internal static class CatalogStartupTests
             Directory.CreateDirectory(destination);
 
             foreach (var path in Directory.EnumerateFiles(source))
+            {
+                if (Path.GetFileName(path) == omit)
+                    continue;
+
                 File.Copy(
                     path,
                     Path.Combine(
@@ -82,6 +89,7 @@ internal static class CatalogStartupTests
                         Path.GetFileName(path)
                     )
                 );
+            }
         }
 
         var target = Path.Combine(
@@ -89,7 +97,7 @@ internal static class CatalogStartupTests
             file
         );
         var json = JsonNode.Parse(await File.ReadAllTextAsync(target))!;
-        corrupt(json);
+        corrupt?.Invoke(json);
         await File.WriteAllTextAsync(
             target,
             json.ToJsonString()
@@ -105,6 +113,12 @@ internal static class CatalogStartupTests
             index,
             exception.ToString()
         );
+
+        if (omit != null)
+            Assert.Contains(
+                omit,
+                exception.ToString()
+            );
 
         var log = Path.Combine(
             Environment.GetEnvironmentVariable("Logging__File__Directory")!,

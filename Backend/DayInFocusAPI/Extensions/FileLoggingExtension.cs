@@ -80,6 +80,13 @@ namespace DayInFocusAPI.Extensions
                 )))
                 return null;
 
+            // Публикация внутри bin также должна использовать свою копию ресурсов.
+            if (File.Exists(Path.Combine(
+                AppContext.BaseDirectory,
+                "wwwroot/tarot/cards.json"
+            )))
+                return AppContext.BaseDirectory;
+
             for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory != null; directory = directory.Parent)
             {
                 var project = Path.Combine(

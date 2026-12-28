@@ -22,6 +22,10 @@
     <ProjectReference Include="..\DayInFocus.Service\DayInFocus.Service.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Только штатные файлы. Содержимое пользовательского хранилища не публикуется. -->
+    <TarotImage Include="sun.svg;moon.svg;star.svg;world.svg;wheel.svg;justice.svg" />
+    <Content Include="@(TarotImage->'../File/tarot/%(Identity)')" Link="SeedData/tarot/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Update="SeedData/**/*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

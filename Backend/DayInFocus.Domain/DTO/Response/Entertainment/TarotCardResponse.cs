@@ -21,7 +21,7 @@ namespace DayInFocus.Domain.DTO.Response.Entertainment
         public required string Meaning { get; init; }
 
         /// <summary>
-        /// Публичный путь к изображению карты на сервере API, например <c>/tarot/the-fool.webp</c>.
+        /// Публичный путь к изображению карты на сервере API, например <c>/File/tarot/sun.svg</c>.
         /// <para>Максимальная длина 2048 символов.</para>
         /// </summary>
         public required string ImageUrl { get; init; }

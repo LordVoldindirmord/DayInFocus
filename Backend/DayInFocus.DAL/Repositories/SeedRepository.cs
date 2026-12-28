@@ -1,5 +1,6 @@
 using DayInFocus.DAL.Context;
 using DayInFocus.DAL.Interfaces;
+using DayInFocus.DAL.Seeder;
 using DayInFocus.Domain.Entity;
 using DayInFocus.Domain.InternalModel.Seed;
 using DayInFocus.Domain.InternalModel.Tarot;
@@ -104,15 +105,28 @@ public sealed class SeedRepository(
             cancellationToken
         );
 
-        var existing = await db.TarotCards
-            .AsNoTracking()
-            .ToArrayAsync(cancellationToken);
+        var existing = await db.TarotCards.ToDictionaryAsync(
+            row => row.Id,
+            cancellationToken
+        );
 
-        foreach (var card in cards.Where(item => existing.All(row => row.Id != item.Id)))
+        foreach (var card in cards)
         {
-            var imageUrl = "/tarot/" + card.Image;
+            var imageUrl = "/File/tarot/" + card.Image;
 
-            if (existing.Any(row => row.Name == card.Name || row.ImageUrl == imageUrl))
+            if (existing.TryGetValue(
+                card.Id,
+                out var saved
+            ))
+            {
+                if (TarotStorage.LegacyPaths.GetValueOrDefault(card.Id) == saved.ImageUrl
+                    && imageUrl == "/File" + saved.ImageUrl)
+                    saved.ImageUrl = imageUrl;
+
+                continue;
+            }
+
+            if (existing.Values.Any(row => row.Name == card.Name || row.ImageUrl == imageUrl))
                 throw new InvalidOperationException($"cards.json, другой ключ карты {card.Id}");
 
             db.TarotCards.Add(new TarotCardEntity

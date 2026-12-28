@@ -12,6 +12,6 @@ public sealed record TarotCardDefinition
     /// <summary>Развлекательное толкование до 2000 символов.</summary>
     public string Meaning { get; init; } = "";
 
-    /// <summary>Имя файла без пути относительно wwwroot/tarot.</summary>
+    /// <summary>Имя файла без пути в каталоге File/tarot.</summary>
     public string Image { get; init; } = "";
 }

@@ -23,10 +23,11 @@ public interface ISeedRepository
         EntertainmentCatalog catalog,
         CancellationToken cancellationToken);
 
-    /// <summary>Добавляет карты с новыми идентификаторами, не изменяя историю.</summary>
+    /// <summary>Добавляет недостающие карты и заменяет только точные пары старого URL и UUID штатной колоды.</summary>
     /// <param name="cards">Проверенный локальный каталог.</param>
     /// <param name="cancellationToken">Отмена записи.</param>
     /// <returns>Задача сохранения всех недостающих карт.</returns>
+    /// <exception cref="InvalidOperationException">Имя или URL новой карты заняты другой картой.</exception>
     Task AddCardsAsync(
         IReadOnlyCollection<TarotCardDefinition> cards,
         CancellationToken cancellationToken);
