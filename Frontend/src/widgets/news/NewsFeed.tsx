@@ -114,7 +114,7 @@ export function NewsFeed({ revision, onProfile }: { revision: number; onProfile:
         <button className="icon" aria-label="Закрыть настройки" onClick={() => dialog.current?.close()}><X /></button>
       </div>
       {settings && status}
-      <p className="muted">Выбор темы дает бонус 0,60. Каждая оценка меняет поправку на 0,10 в пределах от −0,50 до +0,50. При равных баллах выше свежие статьи.</p>
+      <p className="muted">В начале ленты появляется по публикации каждой доступной темы. Дальше темы с большим весом встречаются чаще. Выбор темы дает бонус 0,60. Оценка меняет поправку с шагом 0,02 в пределах от −0,50 до +0,50.</p>
       {feed?.personalization.topics.map(t => <div key={t.topicId} className={s.topic}>
         <div><b>{t.name}</b><p className="muted">{t.isSelected ? 'Выбрана' : 'Не выбрана'}</p></div>
         <span>Поправка {weight(t.feedbackWeight)}</span>

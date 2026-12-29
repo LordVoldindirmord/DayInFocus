@@ -11,6 +11,11 @@
   input[type=checkbox] { margin: 0 4px 0 0; width: 18px; height: 18px; flex-shrink: 0; }
 }
 .topics { display: grid; gap: 6px; }
+.fieldGroup {
+  display: grid;
+  gap: 6px;
+  input[aria-invalid=true] { border-color: var(--danger); }
+}
 .topics .option {
   padding: 14px; border-radius: 12px; background: var(--soft);
   &:has(:checked) { background: var(--tint); color: var(--accent); }

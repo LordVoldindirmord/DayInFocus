@@ -7,11 +7,17 @@
   min-height: 320px;
   padding: 20px 16px;
   overflow: hidden;
+  overflow-anchor: none;
   border-radius: 14px;
   background:
     radial-gradient(circle at 50% 12%, color-mix(in srgb, var(--tint) 82%, transparent), transparent 64%),
     var(--soft);
   perspective: 900px;
+}
+
+.actions button[aria-disabled=true] {
+  opacity: .7;
+  cursor: wait;
 }
 
 .closed {

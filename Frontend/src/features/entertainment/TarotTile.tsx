@@ -73,7 +73,7 @@ export function TarotTile({ date }: { date: string }) {
     last, result: activeDraw, current, pending, checking, busy, needsCheck, initialLoading,
     readFailed, error, start, handleCheck,
   } = useGame(date, async signal => (await getLastTarot(date, signal)).draw, signal => drawTarot(date, signal))
-  const showDraw = !!activeDraw && !busy
+  const showDraw = !!activeDraw
   const statusText = pending ? 'Тянем карту...' : checking ? 'Проверяем сохраненное...' : null
 
   return (
@@ -109,6 +109,16 @@ export function TarotTile({ date }: { date: string }) {
         </div>
       ) : (
         <>
+          <div className={styles.actions}>
+            <button className="primary" type="button" onClick={start} aria-disabled={busy || !!needsCheck}>
+              {pending ? (
+                <LoaderCircle className={styles.spin} size={16} aria-hidden="true" />
+              ) : (
+                <Sparkles size={16} aria-hidden="true" />
+              )}
+              {pending ? 'Тянем карту...' : showDraw ? 'Вытянуть еще раз' : 'Вытянуть карту'}
+            </button>
+          </div>
           <div className={styles.stage}>
             {showDraw && activeDraw ? (
               <TarotResult key={activeDraw.id} draw={activeDraw} />
@@ -154,18 +164,8 @@ export function TarotTile({ date }: { date: string }) {
           )}
 
           <div className={styles.footer}>
-            <div className={styles.actions}>
-              <button className="primary" type="button" onClick={start} disabled={busy || needsCheck}>
-                {pending ? (
-                  <LoaderCircle className={styles.spin} size={16} aria-hidden="true" />
-                ) : (
-                  <Sparkles size={16} aria-hidden="true" />
-                )}
-                {pending ? 'Тянем карту...' : showDraw ? 'Вытянуть еще раз' : 'Вытянуть карту'}
-              </button>
-            </div>
             <p className={styles.note}>
-              Развлекательный результат. Каждое нажатие сохраняет новую карту. Возможны повторы.
+              Развлекательный результат. Карта сохраняется за выбранный день. При новом вытягивании карта может повториться.
             </p>
           </div>
         </>

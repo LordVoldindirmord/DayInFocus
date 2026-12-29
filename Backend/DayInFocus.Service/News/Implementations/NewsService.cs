@@ -13,7 +13,7 @@ namespace DayInFocus.Service.News.Implementations
     public class NewsService : INewsService
     {
         private const decimal SelectedTopicBonus = 0.60m;
-        private const decimal FeedbackStep = 0.10m;
+        private const decimal FeedbackStep = 0.02m;
         private const decimal MinFeedbackWeight = -0.50m;
         private const decimal MaxFeedbackWeight = 0.50m;
 
@@ -136,16 +136,12 @@ namespace DayInFocus.Service.News.Implementations
                         }
                     }
 
-                    var orderedItems = items
-                        .OrderByDescending(item => item.Reason.Score)
-                        .ThenByDescending(item => item.PublishedAt.HasValue)
-                        .ThenByDescending(item => item.PublishedAt)
-                        .ThenBy(item => item.Id)
-                        .Take(request.Limit)
-                        .ToArray();
                     var response = new NewsFeedResponse
                     {
-                        Items = orderedItems,
+                        Items = MixTopics(
+                            items,
+                            request.Limit
+                        ),
                         Sources = orderedStatuses,
                         Personalization = new NewsPersonalizationResponse
                         {
@@ -244,12 +240,62 @@ namespace DayInFocus.Service.News.Implementations
             );
 
         /// <summary>
+        /// Чередует темы пропорционально их весам, выдавая по одной публикации каждой темы перед повторами.
+        /// </summary>
+        /// <param name="items">Публикации с рассчитанными баллами.</param>
+        /// <param name="limit">Верхняя граница размера выдачи.</param>
+        /// <returns>Подборка с сохранением порядка свежести внутри каждой темы.</returns>
+        private static NewsItemResponse[] MixTopics(
+            List<NewsItemResponse> items,
+            int limit)
+        {
+            var topics = new PriorityQueue<Queue<NewsItemResponse>, (decimal Turn, decimal Score, long Date, Guid Id)>();
+            foreach (var group in items.GroupBy(item => item.TopicId))
+            {
+                var articles = group
+                    .OrderByDescending(item => item.PublishedAt)
+                    .ThenBy(item => item.Id);
+                var queue = new Queue<NewsItemResponse>(articles);
+                Enqueue(
+                    queue,
+                    0m
+                );
+            }
+
+            var result = new List<NewsItemResponse>(limit);
+            while (result.Count < limit && topics.TryDequeue(out var articles, out var priority))
+            {
+                var article = articles.Dequeue();
+                result.Add(article);
+
+                if (articles.Count > 0)
+                    Enqueue(
+                        articles,
+                        priority.Turn + 1m / (1m + article.Reason.Score)
+                    );
+            }
+
+            return result.ToArray();
+
+            void Enqueue(
+                Queue<NewsItemResponse> articles,
+                decimal turn)
+            {
+                var next = articles.Peek();
+                topics.Enqueue(
+                    articles,
+                    (turn, -next.Reason.Score, -(next.PublishedAt?.UtcTicks ?? 0L), next.Id)
+                );
+            }
+        }
+
+        /// <summary>
         /// Рассчитывает поправку темы по числу положительных и отрицательных оценок пользователя.
         /// <para>Передается в хранилище как делегат и вызывается внутри транзакции записи оценки.</para>
         /// </summary>
         /// <param name="positiveCount">Число оценок «Интересно» по теме.</param>
         /// <param name="negativeCount">Число оценок «Неинтересно» по теме.</param>
-        /// <returns>Поправка в диапазоне от -0.50 до 0.50 с шагом 0.10.</returns>
+        /// <returns>Поправка в диапазоне от -0.50 до 0.50 с шагом 0.02.</returns>
         private static decimal CalculateFeedbackWeight(
             int positiveCount,
             int negativeCount)

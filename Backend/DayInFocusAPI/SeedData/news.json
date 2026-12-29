@@ -11,6 +11,38 @@
     {
       "id": "f59034da-758c-4c12-adaa-b25d7c2d7903",
       "name": "Спорт"
+    },
+    {
+      "id": "f59034da-758c-4c12-adaa-b25d7c2d7904",
+      "name": "Здоровье"
+    },
+    {
+      "id": "f59034da-758c-4c12-adaa-b25d7c2d7905",
+      "name": "Экология"
+    },
+    {
+      "id": "f59034da-758c-4c12-adaa-b25d7c2d7906",
+      "name": "Туризм"
+    },
+    {
+      "id": "f59034da-758c-4c12-adaa-b25d7c2d7907",
+      "name": "Транспорт"
+    },
+    {
+      "id": "f59034da-758c-4c12-adaa-b25d7c2d7908",
+      "name": "Благоустройство"
+    },
+    {
+      "id": "f59034da-758c-4c12-adaa-b25d7c2d7909",
+      "name": "Экономика"
+    },
+    {
+      "id": "f59034da-758c-4c12-adaa-b25d7c2d7910",
+      "name": "Архитектура"
+    },
+    {
+      "id": "f59034da-758c-4c12-adaa-b25d7c2d7911",
+      "name": "Промышленность и торговля"
     }
   ],
   "sources": [
@@ -31,6 +63,54 @@
       "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7903",
       "name": "Комитет по физической культуре и спорту",
       "feedUrl": "https://www.gov.spb.ru/gov/otrasl/c_physic/news/rss"
+    },
+    {
+      "id": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144604",
+      "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7904",
+      "name": "Комитет по здравоохранению",
+      "feedUrl": "https://www.gov.spb.ru/gov/otrasl/c_health/news/rss"
+    },
+    {
+      "id": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144605",
+      "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7905",
+      "name": "Комитет по природопользованию и охране окружающей среды",
+      "feedUrl": "https://www.gov.spb.ru/gov/otrasl/ecology/news/rss"
+    },
+    {
+      "id": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144606",
+      "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7906",
+      "name": "Комитет по развитию туризма",
+      "feedUrl": "https://www.gov.spb.ru/gov/otrasl/c_tourism/news/rss"
+    },
+    {
+      "id": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144607",
+      "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7907",
+      "name": "Комитет по транспорту",
+      "feedUrl": "https://www.gov.spb.ru/gov/otrasl/c_transport/news/rss"
+    },
+    {
+      "id": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144608",
+      "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7908",
+      "name": "Комитет по благоустройству",
+      "feedUrl": "https://www.gov.spb.ru/gov/otrasl/blago/news/rss"
+    },
+    {
+      "id": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144609",
+      "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7909",
+      "name": "Комитет по экономической политике и стратегическому планированию",
+      "feedUrl": "https://www.gov.spb.ru/gov/otrasl/c_econom/news/rss"
+    },
+    {
+      "id": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144610",
+      "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7910",
+      "name": "Комитет по градостроительству и архитектуре",
+      "feedUrl": "https://www.gov.spb.ru/gov/otrasl/architecture/news/rss"
+    },
+    {
+      "id": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144611",
+      "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7911",
+      "name": "Комитет по промышленной политике, инновациям и торговле",
+      "feedUrl": "https://www.gov.spb.ru/gov/otrasl/c_industrial_and_trade/news/rss"
     }
   ]
 }

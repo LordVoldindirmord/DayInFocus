@@ -90,6 +90,40 @@ it('проверяет требования к новому паролю', () =>
   expect(validatePassword('Abcdefg1!', 'Abcdefg2!')).toContain('не совпадают')
 })
 
+it('показывает ошибки регистрации под соответствующими полями', async () => {
+  open()
+  click('Создать аккаунт')
+  click('Зарегистрироваться')
+
+  const login = screen.getByLabelText('Логин')
+  const email = screen.getByLabelText('Электронная почта')
+  const password = screen.getByLabelText('Пароль')
+  const repeat = screen.getByLabelText('Повторите пароль')
+  for (const [field, message] of [
+    [login, 'Введите логин.'],
+    [email, 'Введите адрес электронной почты.'],
+    [password, 'Введите пароль.'],
+    [repeat, 'Повторите пароль.'],
+  ] as const) {
+    expect(field.getAttribute('aria-invalid')).toBe('true')
+    const errorId = field.getAttribute('aria-describedby')!.split(' ')[0]!
+    expect(document.getElementById(errorId)?.textContent).toBe(message)
+  }
+  expect(document.activeElement).toBe(login)
+  expect(fetcher).not.toHaveBeenCalled()
+
+  fill(/^Логин$/, 'person')
+  fill(/^Электронная почта$/, 'person@example.test')
+  fill(/^Пароль$/, 'Aa!23456')
+  fill(/^Повторите пароль$/, 'Aa!23456')
+  const description = 'Количество разных символов в пароле должно быть не меньше 9.'
+  fetcher.mockResolvedValueOnce(Response.json({ Description: description }, { status: 400 }))
+  click('Зарегистрироваться')
+  const serverError = await screen.findByText(description)
+  expect(password.getAttribute('aria-describedby')?.split(' ')).toContain(serverError.id)
+  expect(document.activeElement).toBe(password)
+})
+
 it('не сообщает об авторизации при потере временного токена', async () => {
   fetcher.mockResolvedValueOnce(reply({ ...selection, onboardingToken: null }))
   open()

@@ -19,7 +19,7 @@ const feedback = shape({ articleId: uuid, isInteresting: bool, topic: weight })
 
 export type Feed = Validated<typeof feed>
 export type Article = Validated<typeof article>
-export const getFeed = (signal: AbortSignal) => request('/api/news?limit=20', { signal, validate: feed })
+export const getFeed = (signal: AbortSignal) => request('/api/news?limit=50', { signal, validate: feed })
 export const rateArticle = (id: string, isInteresting: boolean) =>
   request('/api/news/' + id + '/feedback', {
     method: 'PUT', json: { isInteresting },

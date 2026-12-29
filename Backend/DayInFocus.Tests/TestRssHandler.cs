@@ -31,7 +31,15 @@ internal sealed class TestRssHandler : HttpMessageHandler
         if (feed == "c_physic/" || feed == "c_culture/" && FailCulture)
             return new HttpResponseMessage(HttpStatusCode.ServiceUnavailable);
 
-        var items = feed == "c_science/" ? "" : BuildItems();
+        var items = feed switch
+        {
+            "c_science/" => "",
+            "c_culture/" => BuildItems(),
+            _ => string.Concat(Enumerable.Range(1, 10).Select(i => $"""
+                <item><guid>{feed}{i}</guid><title>{feed} {i}</title>
+                <link>https://example.org/{feed}{i}</link><pubDate>2026-01-02T12:00:00Z</pubDate></item>
+                """)),
+        };
 
         return new HttpResponseMessage(HttpStatusCode.OK)
         {

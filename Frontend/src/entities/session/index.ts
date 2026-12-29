@@ -37,7 +37,11 @@ export const reset = (params: LinkParams, newPassword: string, confirmNewPasswor
 export const logout = () => post('logout', bool)
 
 export function validatePassword(password: string, confirmation: string) {
-  if (password.length < 8 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) ||
-      !/[0-9]/.test(password) || !/[^\p{L}\p{N}\s]/u.test(password)) return 'Проверьте требования к паролю.'
+  if (!password) return 'Введите пароль.'
+  if (password.length < 8) return 'Пароль должен содержать минимум 8 символов.'
+  if (!/[a-z]/.test(password)) return 'Добавьте строчную латинскую букву, например a.'
+  if (!/[A-Z]/.test(password)) return 'Добавьте прописную латинскую букву, например A.'
+  if (!/[0-9]/.test(password)) return 'Добавьте цифру.'
+  if (!/[^\p{L}\p{N}\s]/u.test(password)) return 'Добавьте специальный символ, например !.'
   return password === confirmation ? '' : 'Пароли не совпадают.'
 }

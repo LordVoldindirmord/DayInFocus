@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { uncertain, useRead } from '@shared/data'
 
 type Action<T> =
-  | { phase: 'pending' | 'checking' }
+  | { phase: 'pending' | 'checking'; result: T | null }
   | { phase: 'done'; result: T; notice?: string }
   | { phase: 'error'; error: unknown; result: T | null; needsCheck?: boolean }
 
@@ -17,7 +17,7 @@ export function useGame<T extends { id: string }>(
   const request = useRef<AbortController | null>(null)
   useEffect(() => () => request.current?.abort(), [])
 
-  const result = current && 'result' in current ? current.result : last.data ?? null
+  const result = current ? current.result : last.data ?? null
   const pending = current?.phase === 'pending'
   const checking = current?.phase === 'checking'
   const needsCheck = current?.phase === 'error' && current.needsCheck
@@ -27,7 +27,7 @@ export function useGame<T extends { id: string }>(
     const controller = new AbortController()
     request.current = controller
     const { signal } = controller
-    setCurrent({ phase: checkOnly ? 'checking' : 'pending' })
+    setCurrent({ phase: checkOnly ? 'checking' : 'pending', result })
     try {
       let failure: unknown
       if (!checkOnly) {
@@ -42,7 +42,7 @@ export function useGame<T extends { id: string }>(
             return
           }
           failure = error
-          setCurrent({ phase: 'checking' })
+          setCurrent({ phase: 'checking', result })
         }
       }
       // Потеря ответа не означает, что событие не создано. Повторяем только GET.

@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useEffectEvent, useId, useRef, useState, type ComponentProps, type FormEvent } from 'react'
 import { complete, confirmEmail, forgot, login, register, resend, reset, validatePassword,
   type LinkParams, type LoginResult } from '@entities/session'
 import { ApiError } from '@shared/api'
@@ -25,12 +25,44 @@ function initialScreen(): Screen {
 const invalidLink = 'Ссылка неполная или устарела. Запросите новое письмо.'
 const expired = 'Время выбора тем истекло. Войдите снова.'
 
+type FieldName = 'login' | 'email' | 'password' | 'repeat'
+type FieldErrors = Partial<Record<FieldName, string>>
+
+function AuthField({ caption, problem, hint, ...input }: ComponentProps<'input'> & {
+  caption: string; problem?: string; hint?: string
+}) {
+  const id = useId()
+  const describedBy = [problem && id + '-error', hint && id + '-hint'].filter(Boolean).join(' ')
+  return <div className={styles.fieldGroup}>
+    <label htmlFor={id}>{caption}</label>
+    <input {...input} id={id} className="field" aria-invalid={problem ? true : undefined}
+      aria-describedby={describedBy || undefined} />
+    {problem && <small id={id + '-error'} className="error" role="alert">{problem}</small>}
+    {hint && <small id={id + '-hint'} className="muted">{hint}</small>}
+  </div>
+}
+
+function registrationErrors(description: string) {
+  const fields: FieldErrors = {}
+  const other: string[] = []
+  for (const message of description.split('; ').filter(Boolean)) {
+    const name = /подтверждение пароля|пароли не совпадают|confirmPassword/i.test(message) ? 'repeat'
+      : /парол|минимум \d+ символов|\bpassword\b/i.test(message) ? 'password'
+      : /email|электронн.*почт/i.test(message) ? 'email'
+      : /login|логин/i.test(message) ? 'login' : undefined
+    if (name) fields[name] = [fields[name], message].filter(Boolean).join('. ')
+    else other.push(message)
+  }
+  return { fields, message: other.join('; ') }
+}
+
 export function AuthPage({ onAuthenticated }: { onAuthenticated: () => void }) {
   const [screen, setScreen] = useState(initialScreen)
   const [email, setEmail] = useState('')
   const [selection, setSelection] = useState<LoginResult>()
   const [message, setMessage] = useState('')
   const [error, setError] = useState(history.state?.selecting ? 'Выбор тем прерван. Войдите снова.' : '')
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [busy, setBusy] = useState(false)
   const locked = useRef(false)
   const link = useRef<LinkParams | null>(null)
@@ -42,6 +74,7 @@ export function AuthPage({ onAuthenticated }: { onAuthenticated: () => void }) {
     setScreen(next)
     setMessage(notice)
     setError(problem)
+    setFieldErrors({})
     if (next === 'topics') history.replaceState({ selecting: true }, '', '/')
     if (next === 'login' && (initialScreen() !== 'login' || history.state?.selecting)) history.replaceState(null, '', '/')
   }
@@ -90,24 +123,43 @@ export function AuthPage({ onAuthenticated }: { onAuthenticated: () => void }) {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (locked.current) return
-    const form = new FormData(event.currentTarget)
+    const formElement = event.currentTarget
+    const form = new FormData(formElement)
     const field = (name: string) => String(form.get(name) ?? '')
     const address = field('email').trim()
     const user = field('login').trim()
     const password = field('password')
     const repeat = field('repeat')
     setError('')
-    if (screen === 'register' && !/^[a-zA-Z0-9_-]{1,256}$/.test(user))
-      return setError('Используйте до 256 латинских букв, цифры, дефис или подчеркивание.')
+    setFieldErrors({})
+    const problems: FieldErrors = {}
+    function showFieldErrors(errors: FieldErrors) {
+      setFieldErrors(errors)
+      const firstInvalid = Object.keys(errors)[0]
+      if (firstInvalid) formElement.querySelector<HTMLInputElement>('input[name="' + firstInvalid + '"]')?.focus()
+    }
+
+    if (screen === 'register') {
+      if (!user) problems.login = 'Введите логин.'
+      else if (!/^[a-zA-Z0-9_-]{1,256}$/.test(user))
+        problems.login = 'Используйте латинские буквы, цифры, дефис или подчеркивание. Максимум 256 символов.'
+    }
     if (['register', 'resend', 'forgot'].includes(screen)) {
-      if (address.length > 256 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address) ||
-        !event.currentTarget.checkValidity()) return setError('Проверьте адрес электронной почты.')
-      setEmail(address)
+      if (!address) problems.email = 'Введите адрес электронной почты.'
+      else if (address.length > 256 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address))
+        problems.email = 'Введите корректный адрес, например name@example.com.'
     }
     if (screen === 'register' || screen === 'reset') {
-      const problem = validatePassword(password, repeat)
-      if (problem) return setError(problem)
+      const problem = validatePassword(password, password)
+      if (problem) problems.password = problem
+      if (!repeat) problems.repeat = 'Повторите пароль.'
+      else if (password !== repeat) problems.repeat = 'Пароли не совпадают.'
     }
+    if (Object.keys(problems).length) {
+      showFieldErrors(problems)
+      return
+    }
+    if (address) setEmail(address)
     locked.current = true
     setBusy(true)
     try {
@@ -146,7 +198,12 @@ export function AuthPage({ onAuthenticated }: { onAuthenticated: () => void }) {
         } else setError(e.description?.includes('заблокирована') ? 'Учетная запись заблокирована.' : errorText(e))
       } else if (screen === 'topics' && status === 401) show('login', '', expired)
       else if (screen === 'reset' && [400, 404, 409].includes(status ?? 0)) show('forgot', '', invalidLink)
-      else if (screen === 'register' && status === 409) setError('Логин или почта уже заняты.')
+      else if (screen === 'register' && e instanceof ApiError && (status === 400 || status === 409)) {
+        const result = registrationErrors(e.description ?? '')
+        showFieldErrors(result.fields)
+        if (result.message || !Object.keys(result.fields).length)
+          setError(result.message || (status === 409 ? 'Логин или почта уже заняты.' : errorText(e)))
+      }
       else if (screen === 'register' && uncertain(e)) show('resend', '', 'Проверьте почту перед новой регистрацией. ' + errorText(e))
       else if (screen === 'topics' && uncertain(e)) show('login', '', 'Проверьте результат выбора повторным входом.')
       else if (screen === 'reset' && uncertain(e)) show('login', '', 'Ответ не получен. Попробуйте войти с новым паролем.')
@@ -162,22 +219,24 @@ export function AuthPage({ onAuthenticated }: { onAuthenticated: () => void }) {
   const signingIn = screen === 'login'
   const creating = screen === 'register'
   const newPassword = creating || screen === 'reset'
-  return <form key={screen} className={styles.form} noValidate onSubmit={submit} aria-busy={busy}>
+  return <form key={screen} className={styles.form} noValidate onSubmit={submit} aria-busy={busy}
+    onChange={event => {
+      if (event.target instanceof HTMLInputElement) {
+        const name = event.target.name as FieldName
+        if (fieldErrors[name]) setFieldErrors(previous => ({ ...previous, [name]: undefined }))
+      }
+    }}>
     <h1>{titles[screen]}</h1>
     {message && <p role="status" className="muted">{message}</p>}
-    {(signingIn || creating) && <label>{signingIn ? 'Логин или почта' : 'Логин'}
-      <input className="field" name="login" autoComplete="username" required maxLength={256} />
-    </label>}
-    {(creating || screen === 'forgot' || screen === 'resend') && <label>Электронная почта
-      <input className="field" type="email" name="email" autoComplete="email" defaultValue={email} required maxLength={256} />
-    </label>}
-    {(signingIn || newPassword) && <label>Пароль
-      <input className="field" type="password" name="password" autoComplete={signingIn ? 'current-password' : 'new-password'} />
-      {newPassword && <small className="muted">От 8 символов, строчная (a) и прописная (A) латинские буквы, цифра и специальный символ.</small>}
-    </label>}
-    {newPassword && <label>Повторите пароль
-      <input className="field" type="password" name="repeat" autoComplete="new-password" />
-    </label>}
+    {(signingIn || creating) && <AuthField caption={signingIn ? 'Логин или почта' : 'Логин'}
+      name="login" autoComplete="username" required maxLength={256} problem={fieldErrors.login} />}
+    {(creating || screen === 'forgot' || screen === 'resend') && <AuthField caption="Электронная почта"
+      type="email" name="email" autoComplete="email" defaultValue={email} required maxLength={256} problem={fieldErrors.email} />}
+    {(signingIn || newPassword) && <AuthField caption="Пароль" type="password" name="password"
+      autoComplete={signingIn ? 'current-password' : 'new-password'} problem={fieldErrors.password}
+      hint={newPassword ? 'От 8 символов, строчная (a) и прописная (A) латинские буквы, цифра и специальный символ.' : undefined} />}
+    {newPassword && <AuthField caption="Повторите пароль" type="password" name="repeat"
+      autoComplete="new-password" problem={fieldErrors.repeat} />}
     {signingIn && <div className={styles.row}>
       <label className={styles.option}><input type="checkbox" name="remember" />Запомнить меня</label>
       {go('forgot', 'Забыли пароль?')}

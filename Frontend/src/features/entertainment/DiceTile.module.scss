@@ -30,50 +30,34 @@
 }
 
 .die {
+  --die-half: 39px;
+  --rest-x: calc(var(--face-x) - 8deg);
+  --rest-y: var(--face-y);
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 112px;
-  height: 112px;
+  width: calc(2 * var(--die-half));
+  height: calc(2 * var(--die-half));
+  transform-style: preserve-3d;
+  transform: rotateY(-12deg) rotateY(var(--rest-y)) rotateX(var(--rest-x));
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  padding: 12px;
+  backface-visibility: hidden;
   border: 1px solid var(--line);
-  border-radius: 22px;
-  background:
-    linear-gradient(145deg, color-mix(in srgb, var(--surface) 94%, var(--on-accent)), var(--soft));
+  border-radius: 9px;
+  background: linear-gradient(145deg, var(--surface), var(--soft));
   box-shadow:
     inset 0 2px 0 color-mix(in srgb, var(--on-accent) 65%, transparent),
-    inset 0 -10px 16px color-mix(in srgb, var(--text) 8%, transparent),
-    7px 9px 0 color-mix(in srgb, var(--accent) 22%, var(--line)),
-    14px 20px 28px -14px color-mix(in srgb, var(--text) 42%, transparent);
-  transform: rotateX(-8deg) rotateY(-12deg) rotateZ(2deg);
-  transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out);
-}
-
-.die::after {
-  content: '';
-  position: absolute;
-  inset: 8px 10px auto 10px;
-  height: 28px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--on-accent) 50%, transparent), transparent);
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.pips {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  width: 100%;
-  height: 100%;
-  padding: 22px;
+    inset 0 -8px 14px color-mix(in srgb, var(--text) 12%, transparent);
 }
 
 .pip {
-  width: 14px;
-  height: 14px;
+  width: 11px;
+  height: 11px;
   place-self: center;
   border-radius: 50%;
   background: radial-gradient(
@@ -95,54 +79,30 @@
   text-align: center;
 }
 
-.dieRolling {
-  animation: tumble 230ms var(--ease-out) infinite alternate;
+[data-pending=true] .die {
+  animation: tumble 540ms linear infinite;
 }
 
-.dieChecking {
-  opacity: 0.72;
-  animation: pulse 220ms var(--ease-out) infinite alternate;
+[data-toss=true] .die {
+  animation: land 560ms var(--ease-out) both;
 }
 
-.dieReveal {
-  animation: rollReveal 240ms var(--ease-out) both;
+[data-toss=true] .caption {
+  animation: showValue 120ms var(--ease-out) 440ms both;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .dieWrap:hover .die {
-    transform: rotateX(-5deg) rotateY(-8deg) rotateZ(1deg) translateY(-2px);
-  }
-}
-
-@keyframes rollReveal {
-  0% {
-    opacity: 0;
-    transform: rotateX(42deg) rotateY(-34deg) rotateZ(-10deg) scale(0.88) translateY(-10px);
-  }
-  65% {
-    opacity: 1;
-    transform: rotateX(-12deg) rotateY(-18deg) rotateZ(3deg) scale(1.04) translateY(0);
-  }
-  100% {
-    opacity: 1;
-    transform: rotateX(-8deg) rotateY(-12deg) rotateZ(2deg) scale(1) translateY(0);
-  }
+@keyframes land {
+  0% { transform: translate(-48%, -56%) rotateY(-80deg) rotateY(calc(var(--rest-y) - 1turn)) rotateX(calc(var(--rest-x) - 1turn)); }
+  66% { transform: translate(8%, 2%) rotateY(-16deg) rotateY(var(--rest-y)) rotateX(calc(var(--rest-x) + 32deg)); }
+  83% { transform: translate(3%, -9%) rotateY(-14deg) rotateY(var(--rest-y)) rotateX(calc(var(--rest-x) - 9deg)); }
+  to { transform: translate(0, 0) rotateY(-12deg) rotateY(var(--rest-y)) rotateX(var(--rest-x)); }
 }
 
 @keyframes tumble {
-  from {
-    transform: rotateX(-8deg) rotateY(-12deg) rotateZ(-5deg) translateY(0);
-  }
-  to {
-    transform: rotateX(12deg) rotateY(16deg) rotateZ(5deg) translateY(-5px);
-  }
+  from { transform: translateY(-24%) rotateY(0deg) rotateX(0deg); }
+  to { transform: translateY(-24%) rotateY(360deg) rotateX(360deg); }
 }
 
-@keyframes pulse {
-  from {
-    opacity: 0.62;
-  }
-  to {
-    opacity: 0.86;
-  }
+@keyframes showValue {
+  from { opacity: 0; }
 }

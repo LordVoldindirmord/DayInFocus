@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, type CSSProperties } from 'react'
 import { CircleX, Dices, LoaderCircle, RefreshCw } from 'lucide-react'
 import { getLastDice, rollDice } from '@entities/entertainment'
 import { eventTime, useGame } from './useGame'
@@ -14,6 +14,15 @@ const pipLayout: Record<number, readonly number[]> = {
   6: [0, 2, 3, 5, 6, 8],
 }
 
+const faces = [
+  { value: 1, x: 0, y: 0 },
+  { value: 2, x: 0, y: 90 },
+  { value: 3, x: 90, y: 0 },
+  { value: 4, x: -90, y: 0 },
+  { value: 5, x: 0, y: -90 },
+  { value: 6, x: 0, y: 180 },
+]
+
 export function DiceTile() {
   const titleId = useId()
   const {
@@ -22,14 +31,12 @@ export function DiceTile() {
   } = useGame('dice', async signal => (await getLastDice(signal)).roll, rollDice)
   const displayRoll = busy ? null : activeRoll
   const value = displayRoll?.value ?? null
-  const pips = value !== null ? pipLayout[value] ?? [] : []
-  const reveal = current?.phase === 'done'
-  const dieClass = [
-    styles.die,
-    pending ? styles.dieRolling : '',
-    checking ? styles.dieChecking : '',
-    reveal ? styles.dieReveal : '',
-  ].filter(Boolean).join(' ')
+  const face = faces.find(item => item.value === value)
+  const toss = current?.phase === 'done' && !current.notice
+  const orientation = {
+    '--face-x': `${-(face?.x ?? 0)}deg`,
+    '--face-y': `${-(face?.y ?? 0)}deg`,
+  } as CSSProperties
   const caption = pending
     ? 'Бросаем кубик...'
     : checking
@@ -79,23 +86,23 @@ export function DiceTile() {
       ) : (
         <>
           <div className={styles.stage}>
-            <div className={styles.dieWrap}>
+            <div key={displayRoll?.id ?? 'empty'} className={styles.dieWrap} data-toss={toss} data-pending={pending}>
               <div
                 className={styles.scene}
                 role={displayRoll ? 'img' : undefined}
                 aria-label={displayRoll ? `Кубик, выпало ${displayRoll.value}` : undefined}
                 aria-hidden={displayRoll ? undefined : true}
               >
-                <div key={displayRoll?.id ?? 'empty'} className={dieClass} aria-hidden="true">
-                  <div className={styles.pips}>
-                    {pips.map((position) => (
-                      <span
-                        key={position}
-                        className={styles.pip}
-                        style={{ gridRow: Math.floor(position / 3) + 1, gridColumn: (position % 3) + 1 }}
-                      />
-                    ))}
-                  </div>
+                <div className={styles.die} style={orientation} aria-hidden="true">
+                  {faces.map(({ value: faceValue, x, y }) => (
+                    <div className={styles.face} data-face={faceValue} key={faceValue}
+                      style={{ transform: `rotateX(${x}deg) rotateY(${y}deg) translateZ(var(--die-half))` }}>
+                      {(pending || value !== null) && pipLayout[faceValue]?.map(position => (
+                        <span key={position} className={styles.pip}
+                          style={{ gridRow: Math.floor(position / 3) + 1, gridColumn: (position % 3) + 1 }} />
+                      ))}
+                    </div>
+                  ))}
                 </div>
               </div>
               <p className={styles.caption} role="status" aria-live="polite">{caption}</p>
@@ -138,7 +145,7 @@ export function DiceTile() {
               </button>
             </div>
             <p className={styles.note}>
-              Развлекательный результат. Каждый бросок сохраняется. Значения могут повторяться.
+              Развлекательный результат. Значения могут повторяться. Последний бросок виден при выборе любой даты.
             </p>
           </div>
         </>

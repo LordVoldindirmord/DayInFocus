@@ -25,7 +25,7 @@ function getDescription(body: unknown): string | null {
   if (!isRecord(body)) return null
 
   // Кроме общей оболочки возможен ответ ASP.NET Core в формате Problem Details.
-  for (const field of [body.description, body.detail, body.title]) {
+  for (const field of [body.description, body.Description, body.detail, body.title]) {
     if (typeof field === 'string' && field.trim()) return field
   }
 

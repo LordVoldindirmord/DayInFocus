@@ -9,9 +9,9 @@ namespace DayInFocus.Domain.DTO.Request.News
     {
         /// <summary>
         /// Максимальное число публикаций в ответе после ранжирования.
-        /// <para>Допустимый диапазон от 1 до 50. Значение по умолчанию 20.</para>
+        /// <para>Допустимый диапазон от 1 до 50. Значение по умолчанию 50.</para>
         /// </summary>
         [Range(1, 50, ErrorMessage = "Лимит должен быть от 1 до 50")]
-        public int Limit { get; init; } = 20;
+        public int Limit { get; init; } = 50;
     }
 }

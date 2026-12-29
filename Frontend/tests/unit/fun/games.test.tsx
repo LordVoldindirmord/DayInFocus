@@ -260,7 +260,8 @@ describe('Плитки развлечений', () => {
 
     expect(await screen.findByText('Выпало: 5')).toBeTruthy()
     const die = screen.getByRole('img', { name: 'Кубик, выпало 5' })
-    expect(die.querySelectorAll('span')).toHaveLength(5)
+    expect(die.querySelectorAll('[data-face]')).toHaveLength(6)
+    expect(die.querySelectorAll('[data-face="5"] span')).toHaveLength(5)
     expect(screen.getByRole('button', { name: 'Бросить еще раз' })).toBeTruthy()
     expect(posts).toBe(1)
     expect(fetchMock.mock.calls.filter(([request]) => request.method === 'POST')).toHaveLength(1)

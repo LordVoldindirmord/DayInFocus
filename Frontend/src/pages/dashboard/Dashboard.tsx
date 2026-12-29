@@ -112,10 +112,10 @@ export function Dashboard({ brand, theme, user, onLogout, leaving, logoutError }
       </div>
       <div className={styles.layout}>
         <div className={styles.column} hidden={view === 'news'}>
+          <DailyBanner date={date} revision={daily} onProfile={openProfile} />
           <div hidden={view !== 'day'}>
             <Planner date={date} onDate={select} />
           </div>
-          <DailyBanner date={date} revision={daily} onProfile={openProfile} />
           <Games date={date} />
         </div>
         <div className={styles.news} hidden={view === 'games'}>

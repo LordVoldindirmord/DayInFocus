@@ -56,7 +56,7 @@ namespace DayInFocusAPI.Authentication
         {
             var length = requiredLength ?? _passwordOptions.RequiredLength;
             error.Description = $"Минимум {length} символов: строчная и прописная латинские буквы, цифра и специальный символ. "
-                + "Например: строчная – L, прописная – l, цифра – 7, специальный символ – .!,?#";
+                + "Например: строчная – a, прописная – A, цифра – 7, специальный символ – !.";
 
             return error;
         }

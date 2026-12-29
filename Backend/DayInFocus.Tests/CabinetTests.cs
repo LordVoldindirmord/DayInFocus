@@ -4,6 +4,8 @@ using DayInFocus.DAL.Seeder.Interfaces;
 using DayInFocus.Domain.InternalModel.Tarot;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
 using System.Net.Http.Json;
@@ -223,6 +225,15 @@ public sealed class CabinetTests
                 )
             ));
 
+            var ratedInterest = db.UserInterests.Where(interest => interest.Weight != 0 && interest.IsSelected);
+            var migrator = db.GetService<IMigrator>();
+            await migrator.MigrateAsync("20261227115611_AddEntertainmentCatalogs");
+            Assert.Equal(0.10m, await ratedInterest.Select(interest => interest.Weight).SingleAsync());
+
+            await migrator.MigrateAsync();
+            Assert.Equal(0.02m, await ratedInterest.Select(interest => interest.Weight).SingleAsync());
+            Assert.Single(await db.NewsFeedback.AsNoTracking().ToListAsync());
+
             var errors = File
                 .ReadLines(Path.Combine(
                     logDirectory,
@@ -414,7 +425,7 @@ public sealed class CabinetTests
         );
         Assert.True(result["requiresInterestSelection"]!.GetValue<bool>());
         Assert.Equal(
-            3,
+            11,
             result["topics"]!.AsArray().Count
         );
         await CallAsync(
@@ -924,7 +935,7 @@ public sealed class CabinetTests
             "news"
         )));
         Assert.Equal(
-            3,
+            11,
             api.Rss.Calls.Count
         );
         Assert.All(
@@ -937,25 +948,22 @@ public sealed class CabinetTests
         var feed = feeds[0];
         var sources = feed["sources"]!.AsArray();
         Assert.Equal(
-            2,
+            10,
             sources.Count(s => s!["state"]!.ToString() == "available")
         );
         var items = feed["items"]!.AsArray();
         Assert.Equal(
-            9,
+            50,
             items.Count
         );
-        Assert.Equal(
-            500,
-            items[7]!["title"]!.ToString().Length
-        );
-        Assert.Null(items[7]!["publishedAt"]);
-        Assert.Equal(
-            "sample",
-            items[8]!["dataMode"]!.ToString()
-        );
-        Assert.False(items[8]!["canRate"]!.GetValue<bool>());
-        Assert.Null(items[8]!["isInteresting"]);
+        Assert.Equal(10, items.Take(10).Select(item => item!["topicId"]!.ToString()).Distinct().Count());
+        var cultureItems = items.Where(item => item!["topicId"]!.ToString() == Culture).ToArray();
+        Assert.True(cultureItems.Length > items.Count(item => item!["topicName"]!.ToString() == "Транспорт"));
+        var longTitle = await db.NewsArticles.SingleAsync(article => article.Title.Length == 500);
+        Assert.Null(longTitle.PublishedAt);
+        var sample = items.First(item => item!["dataMode"]!.ToString() == "sample")!;
+        Assert.False(sample["canRate"]!.GetValue<bool>());
+        Assert.Null(sample["isInteresting"]);
         var first = items[0]!;
         Assert.Equal(
             "Премьера 7",
@@ -973,7 +981,7 @@ public sealed class CabinetTests
         await CallAsync(
             a,
             Put,
-            $"news/{items[8]!["id"]}/feedback",
+            $"news/{sample["id"]}/feedback",
             yes,
             404
         );
@@ -998,7 +1006,7 @@ public sealed class CabinetTests
             yes
         );
         Assert.Equal(
-            0.10m,
+            0.02m,
             rated["topic"]!["feedbackWeight"]!.GetValue<decimal>()
         );
         Assert.Null((await CallAsync(
@@ -1069,7 +1077,7 @@ public sealed class CabinetTests
             no
         );
         Assert.Equal(
-            -0.10m,
+            -0.02m,
             negative["topic"]!["feedbackWeight"]!.GetValue<decimal>()
         );
         await CallAsync(
@@ -1087,13 +1095,14 @@ public sealed class CabinetTests
             Sport,
             reordered["items"]![0]!["topicId"]!.ToString()
         );
-        var signals = (await CallAsync(
+        var withoutCultureInterest = (await CallAsync(
             a,
             Get,
             "news"
-        ))["items"]![1]!["reason"]!;
+        ))["items"]!.AsArray();
+        var signals = withoutCultureInterest.First(item => item!["topicId"]!.ToString() == Culture)!["reason"]!;
         Assert.Equal(
-            -0.10m,
+            -0.02m,
             signals["score"]!.GetValue<decimal>()
         );
         Assert.Equal(
@@ -1103,7 +1112,7 @@ public sealed class CabinetTests
 
         foreach (var direction in new[] { true, false })
         {
-            await Task.WhenAll(items.Take(7).Select(item =>
+            await Task.WhenAll(cultureItems.Select(item =>
                 CallAsync(
                     a,
                     Put,
@@ -1117,7 +1126,7 @@ public sealed class CabinetTests
                 new { isInteresting = direction }
             );
             Assert.Equal(
-                direction ? 0.50m : -0.50m,
+                (direction ? 0.02m : -0.02m) * cultureItems.Length,
                 repeated["topic"]!["feedbackWeight"]!.GetValue<decimal>()
             );
         }
@@ -1170,7 +1179,7 @@ public sealed class CabinetTests
             "news"
         ))["items"]![0]!["reason"]!;
         Assert.Equal(
-            0.70m,
+            0.62m,
             reason["score"]!.GetValue<decimal>()
         );
         await Task.WhenAll(Enumerable.Range(
@@ -1193,7 +1202,7 @@ public sealed class CabinetTests
             "news"
         ))["items"]![0]!;
         Assert.Equal(
-            last["isInteresting"] == null ? 0m : 0.1m,
+            last["isInteresting"] == null ? 0m : 0.02m,
             last["reason"]!["feedbackWeight"]!.GetValue<decimal>()
         );
         Assert.Equal(
@@ -1367,19 +1376,19 @@ public sealed class CabinetTests
             await db.TarotDraws.CountAsync(d => d.TarotCard.Name == "Существующая карта")
         );
         Assert.Equal(
-            6,
+            22,
             await db.UserInterests.CountAsync()
         );
         Assert.Equal(
             1,
-            await db.UserInterests.CountAsync(i => i.IsSelected && i.Weight == 0.10m)
+            await db.UserInterests.CountAsync(i => i.IsSelected && i.Weight == 0.02m)
         );
         Assert.Equal(
-            4,
+            20,
             await db.UserInterests.CountAsync(item => !item.IsSelected && item.Weight == 0)
         );
         Assert.Equal(
-            3,
+            11,
             await db.NewsSources.CountAsync()
         );
     }

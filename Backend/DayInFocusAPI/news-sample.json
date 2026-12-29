@@ -1,6 +1,26 @@
 [
   {
-    "id": "14075571-e28e-4e27-b64e-3c7c25c58901",
+    "id": "160f9eed-5fcd-53c7-b78f-73dd7f8fc1ae",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7901",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144601",
+    "topicName": "Культура",
+    "sourceName": "Комитет по культуре Санкт-Петербурга",
+    "title": "В Санкт-Петербурге завершилась работа шестой Новогодней почты «Лахта в арт-фокусе»",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_culture/news/324846/",
+    "publishedAt": "2026-12-29T10:12:04Z"
+  },
+  {
+    "id": "2f22c357-d1d8-5d20-b1b6-2104b4f2971c",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7901",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144601",
+    "topicName": "Культура",
+    "sourceName": "Комитет по культуре Санкт-Петербурга",
+    "title": "В преддверии 355-летия со дня рождения Петра Великого в Петропавловской крепости открылась выставка «На троне вечный был работник»",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_culture/news/324651/",
+    "publishedAt": "2026-12-24T08:52:05Z"
+  },
+  {
+    "id": "f4839573-dfee-5d01-b105-6b03649776b8",
     "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7901",
     "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144601",
     "topicName": "Культура",
@@ -10,7 +30,37 @@
     "publishedAt": "2026-12-23T07:56:36Z"
   },
   {
-    "id": "14075571-e28e-4e27-b64e-3c7c25c58902",
+    "id": "6d8e1a1b-ea15-5788-9840-db07371999b5",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7901",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144601",
+    "topicName": "Культура",
+    "sourceName": "Комитет по культуре Санкт-Петербурга",
+    "title": "Объявлены лауреаты Молодёжной премии Санкт-Петербурга в области художественного творчества",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_culture/news/324572/",
+    "publishedAt": "2026-12-22T09:10:00Z"
+  },
+  {
+    "id": "de079a70-6bc1-5c6b-9014-0158b5213717",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7901",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144601",
+    "topicName": "Культура",
+    "sourceName": "Комитет по культуре Санкт-Петербурга",
+    "title": "Трём скверам в Петербурге будут присвоены имена участников Великой Отечественной войны и специальной военной операции",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_culture/news/324566/",
+    "publishedAt": "2026-12-22T08:22:12Z"
+  },
+  {
+    "id": "29d846dc-f793-5555-870a-ec436e1ad950",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7902",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144602",
+    "topicName": "Наука и образование",
+    "sourceName": "Комитет по науке и высшей школе",
+    "title": "СМУ СПбО РАН и Санкт-Петербургский научный фонд обсудили расширение мер поддержки молодых учёных и совместную работу по информированию и экспертизе",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_science/news/324448/",
+    "publishedAt": "2026-12-18T06:33:43Z"
+  },
+  {
+    "id": "4d6f1bfc-4972-57d9-b60c-906fb11adc0b",
     "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7902",
     "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144602",
     "topicName": "Наука и образование",
@@ -20,7 +70,47 @@
     "publishedAt": "2026-12-17T14:59:10Z"
   },
   {
-    "id": "14075571-e28e-4e27-b64e-3c7c25c58903",
+    "id": "0869048f-b86c-5bbf-9f72-ae4a278c6689",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7902",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144602",
+    "topicName": "Наука и образование",
+    "sourceName": "Комитет по науке и высшей школе",
+    "title": "В Петербурге наградили 70 лауреатов премий Правительства Санкт-Петербурга в области научно-педагогической деятельности",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_science/news/324137/",
+    "publishedAt": "2026-12-10T13:05:37Z"
+  },
+  {
+    "id": "0dd6d2b2-e204-5391-bc91-cd0d5690fdfb",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7902",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144602",
+    "topicName": "Наука и образование",
+    "sourceName": "Комитет по науке и высшей школе",
+    "title": "В Петербурге наградили победителей студенческих олимпиад по техническим, естественнонаучным, гуманитарным и медицинским наукам",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_science/news/324057/",
+    "publishedAt": "2026-12-09T10:55:34Z"
+  },
+  {
+    "id": "084df2a2-c55c-5c12-932d-097c16a29555",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7902",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144602",
+    "topicName": "Наука и образование",
+    "sourceName": "Комитет по науке и высшей школе",
+    "title": "В Петербурге наградили девять лауреатов конкурса «Молодые, дерзкие, перспективные»",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_science/news/322773/",
+    "publishedAt": "2026-11-18T06:00:33Z"
+  },
+  {
+    "id": "358600c8-ed63-50b5-b3ee-877edb7a6e49",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7903",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144603",
+    "topicName": "Спорт",
+    "sourceName": "Комитет по физической культуре и спорту",
+    "title": "На заседании Коллегии Комитета по физической культуре и спорту подведены итоги 2026 года",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_physic/news/324842/",
+    "publishedAt": "2026-12-29T09:31:40Z"
+  },
+  {
+    "id": "e29c3111-44f6-5cb5-a15b-4a9eba502b07",
     "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7903",
     "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144603",
     "topicName": "Спорт",
@@ -28,5 +118,435 @@
     "title": "Дни Санкт-Петербурга в Вологодской области",
     "url": "https://www.gov.spb.ru/gov/otrasl/c_physic/news/318422/",
     "publishedAt": "2026-07-17T13:19:27Z"
+  },
+  {
+    "id": "e8f285e8-ae72-5064-a2cf-7695b2e1819d",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7903",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144603",
+    "topicName": "Спорт",
+    "sourceName": "Комитет по физической культуре и спорту",
+    "title": "Награды петербургских спортсменов на этапе Кубка России по зимнему плаванию",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_physic/news/310212/",
+    "publishedAt": "2026-01-12T11:08:24Z"
+  },
+  {
+    "id": "2d2cc7e1-f0b7-56b2-b79a-c221c722bf6c",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7903",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144603",
+    "topicName": "Спорт",
+    "sourceName": "Комитет по физической культуре и спорту",
+    "title": "Названы лучшие спортсмены и тренеры Санкт-Петербурга 2025 года",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_physic/news/309906/",
+    "publishedAt": "2025-12-29T12:46:53Z"
+  },
+  {
+    "id": "d2fed0cb-0a7a-5a6d-b92c-b50965720a82",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7903",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144603",
+    "topicName": "Спорт",
+    "sourceName": "Комитет по физической культуре и спорту",
+    "title": "В Петербурге пройдет Всероссийская Декада спорта и здоровья",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_physic/news/309891/",
+    "publishedAt": "2025-12-29T12:02:57Z"
+  },
+  {
+    "id": "ff0c7ce0-5304-584a-afc9-abf189ecba65",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7904",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144604",
+    "topicName": "Здоровье",
+    "sourceName": "Комитет по здравоохранению",
+    "title": "В Комитете по государственному заказу Санкт-Петербурга прошел семинар по актуальным изменениям законодательства и новым правилам закупок в 2027 году",
+    "url": "https://www.gov.spb.ru/gov/otrasl/kgz/news/324069/",
+    "publishedAt": "2026-12-09T13:53:00Z"
+  },
+  {
+    "id": "fe756bd4-2af9-53cf-919c-33f13827757c",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7904",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144604",
+    "topicName": "Здоровье",
+    "sourceName": "Комитет по здравоохранению",
+    "title": "Маркетплейсы и электронные площадки в сфере закупок: в Торгово-промышленной палате РФ обсудили перспективы и риски их внедрения в систему госзакупок",
+    "url": "https://www.gov.spb.ru/gov/otrasl/kgz/news/323152/",
+    "publishedAt": "2026-11-19T07:40:36Z"
+  },
+  {
+    "id": "1303f77c-51a9-5d87-9232-b3aa48023db7",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7904",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144604",
+    "topicName": "Здоровье",
+    "sourceName": "Комитет по здравоохранению",
+    "title": "Комитетом подведены итоги реализации четырех проектов, направленных на совершенствование закупочных процессов, развитие кадрового потенциала и повышение эффективности работы контрактной системы города",
+    "url": "https://www.gov.spb.ru/gov/otrasl/kgz/news/322956/",
+    "publishedAt": "2026-11-13T14:13:43Z"
+  },
+  {
+    "id": "30b51bed-ea31-546f-b13c-2b430b9b998a",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7904",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144604",
+    "topicName": "Здоровье",
+    "sourceName": "Комитет по здравоохранению",
+    "title": "Вниманию заказчиков: Внесены дополнения в территориальные сметные нормативы для Санкт-Петербурга.",
+    "url": "https://www.gov.spb.ru/gov/otrasl/kgz/news/319877/",
+    "publishedAt": "2026-09-02T07:01:29Z"
+  },
+  {
+    "id": "ca922ef5-2eff-5fa3-9fd6-b707e58ed397",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7904",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144604",
+    "topicName": "Здоровье",
+    "sourceName": "Комитет по здравоохранению",
+    "title": "Минстрой России утвердил сметные нормативы для проектирования геотехнического мониторинга",
+    "url": "https://www.gov.spb.ru/gov/otrasl/kgz/news/318756/",
+    "publishedAt": "2026-07-29T06:40:08Z"
+  },
+  {
+    "id": "b8f1034f-5b94-53bc-83c1-ee5e360ac37f",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7905",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144605",
+    "topicName": "Экология",
+    "sourceName": "Комитет по природопользованию и охране окружающей среды",
+    "title": "Свыше 64 тонн опасных отходов собрали экологические службы за неделю",
+    "url": "https://www.gov.spb.ru/gov/otrasl/ecology/news/324781/",
+    "publishedAt": "2026-12-28T09:46:57Z"
+  },
+  {
+    "id": "05fced9a-cfb1-5649-8b34-6c6371709be0",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7905",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144605",
+    "topicName": "Экология",
+    "sourceName": "Комитет по природопользованию и охране окружающей среды",
+    "title": "Первый этап очистки Крюкова канала завершён на участке у Новой Голландии",
+    "url": "https://www.gov.spb.ru/gov/otrasl/ecology/news/324191/",
+    "publishedAt": "2026-12-11T11:18:11Z"
+  },
+  {
+    "id": "86617a45-33f9-5b3c-8183-0ba6d5b54fa9",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7905",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144605",
+    "topicName": "Экология",
+    "sourceName": "Комитет по природопользованию и охране окружающей среды",
+    "title": "Свыше 106 тонн опасных отходов собрали экологические службы за неделю.",
+    "url": "https://www.gov.spb.ru/gov/otrasl/ecology/news/323915/",
+    "publishedAt": "2026-12-07T09:22:20Z"
+  },
+  {
+    "id": "79e6f24e-5db7-5524-a391-0b207434e67b",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7905",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144605",
+    "topicName": "Экология",
+    "sourceName": "Комитет по природопользованию и охране окружающей среды",
+    "title": "Свыше 183 тонн опасных отхoдов собрали экологические службы за неделю",
+    "url": "https://www.gov.spb.ru/gov/otrasl/ecology/news/323615/",
+    "publishedAt": "2026-11-30T09:27:04Z"
+  },
+  {
+    "id": "9bffa5ca-604e-5e21-8fd7-d62cb570e6fe",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7905",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144605",
+    "topicName": "Экология",
+    "sourceName": "Комитет по природопользованию и охране окружающей среды",
+    "title": "Две петербургские экологические организации вошли в число лучших природоохранных НКО России",
+    "url": "https://www.gov.spb.ru/gov/otrasl/ecology/news/323610/",
+    "publishedAt": "2026-11-30T08:10:17Z"
+  },
+  {
+    "id": "b6e3750a-9ac3-5d31-bf22-efc1e69df08d",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7906",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144606",
+    "topicName": "Туризм",
+    "sourceName": "Комитет по развитию туризма",
+    "title": "Дорожная карта по развитию инклюзивного туризма появится в Санкт-Петербурге",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_tourism/news/324860/",
+    "publishedAt": "2026-12-29T12:29:17Z"
+  },
+  {
+    "id": "4aa488e2-4204-5864-b559-d18494493e9a",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7906",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144606",
+    "topicName": "Туризм",
+    "sourceName": "Комитет по развитию туризма",
+    "title": "В Петербурге запустили первый интерактивный киномаршрут",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_tourism/news/324728/",
+    "publishedAt": "2026-12-25T12:17:25Z"
+  },
+  {
+    "id": "7fa01c35-5baf-58fc-a1ea-fdbf47e08a0e",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7906",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144606",
+    "topicName": "Туризм",
+    "sourceName": "Комитет по развитию туризма",
+    "title": "Модель развития делового туризма Санкт-Петербурга представили на форуме в Москве",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_tourism/news/324596/",
+    "publishedAt": "2026-12-22T14:03:17Z"
+  },
+  {
+    "id": "0aa44c8e-9d2c-55b0-9717-69c78387e81b",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7906",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144606",
+    "topicName": "Туризм",
+    "sourceName": "Комитет по развитию туризма",
+    "title": "«Фестиваль света» пройдет в Кронштадте",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_tourism/news/324543/",
+    "publishedAt": "2026-12-21T14:43:21Z"
+  },
+  {
+    "id": "25f641d1-e731-58a2-96eb-e302dca2f1fa",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7906",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144606",
+    "topicName": "Туризм",
+    "sourceName": "Комитет по развитию туризма",
+    "title": "За 2026 год более 300 тысяч туристов получили информационную поддержку, почти 500 специалистов прошли аттестацию, а новые проекты объединили тысячи представителей туристической отрасли и жителей города",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_tourism/news/324427/",
+    "publishedAt": "2026-12-17T13:22:45Z"
+  },
+  {
+    "id": "0aad764f-2c1c-5964-8bb8-2324e0c190d8",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7907",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144607",
+    "topicName": "Транспорт",
+    "sourceName": "Комитет по транспорту",
+    "title": "О движении транспорта в новогодние и рождественские праздники",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_transport/news/324845/",
+    "publishedAt": "2026-12-29T09:57:35Z"
+  },
+  {
+    "id": "6392109a-1c3d-5ec0-af4f-ac651cb408cf",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7907",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144607",
+    "topicName": "Транспорт",
+    "sourceName": "Комитет по транспорту",
+    "title": "В день 95-летия единых Правил дорожного движения в Санкт-Петербурге представили передвижной интерактивный класс «Малышобус»",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_transport/news/324189/",
+    "publishedAt": "2026-12-11T11:00:14Z"
+  },
+  {
+    "id": "e391eb0f-9876-5f6e-8c16-80f2dc0e4263",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7907",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144607",
+    "topicName": "Транспорт",
+    "sourceName": "Комитет по транспорту",
+    "title": "Порядок на подъезде к Пулково: за первый месяц работы стационарные камеры зафиксировали более 3,2 тысячи нарушений правил парковки",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_transport/news/324146/",
+    "publishedAt": "2026-12-10T14:01:15Z"
+  },
+  {
+    "id": "07bba3f7-3ce3-52e6-b837-61727f7bc954",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7907",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144607",
+    "topicName": "Транспорт",
+    "sourceName": "Комитет по транспорту",
+    "title": "Более 100 тысяч верифицированных пользователей и 82,2 тысячи выявленных нарушений",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_transport/news/323436/",
+    "publishedAt": "2026-11-25T13:51:33Z"
+  },
+  {
+    "id": "40e4be79-1d35-58d6-8340-d539a43eb4be",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7907",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144607",
+    "topicName": "Транспорт",
+    "sourceName": "Комитет по транспорту",
+    "title": "5,2 млн пассажиров, 39 тысяч швартовок: подводим итоги навигации 2026 года",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_transport/news/323365/",
+    "publishedAt": "2026-11-24T12:29:45Z"
+  },
+  {
+    "id": "00150ba7-6608-56ee-9680-121b6349c5f1",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7908",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144608",
+    "topicName": "Благоустройство",
+    "sourceName": "Комитет по благоустройству",
+    "title": "С помощью формовочной и санитарной обрезки садовники заботятся о здоровье деревьев и красоте зеленых зон",
+    "url": "https://www.gov.spb.ru/gov/otrasl/blago/news/324592/",
+    "publishedAt": "2026-12-22T13:53:40Z"
+  },
+  {
+    "id": "52b4ce4c-c036-56b9-ada4-a53318bb882a",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7908",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144608",
+    "topicName": "Благоустройство",
+    "sourceName": "Комитет по благоустройству",
+    "title": "Председатель Комитета представил доклад о проделанной работе и достигнутых результатах за 2026 год",
+    "url": "https://www.gov.spb.ru/gov/otrasl/blago/news/324564/",
+    "publishedAt": "2026-12-22T08:17:28Z"
+  },
+  {
+    "id": "b251a35d-80e3-5735-a8b4-1e38438e8542",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7908",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144608",
+    "topicName": "Благоустройство",
+    "sourceName": "Комитет по благоустройству",
+    "title": "Коммунальные службы справились с последствиями резкого потепления после обильных снегопадов",
+    "url": "https://www.gov.spb.ru/gov/otrasl/blago/news/324521/",
+    "publishedAt": "2026-12-21T11:37:11Z"
+  },
+  {
+    "id": "dd53bd34-b1eb-5b1f-9da0-6e07903ebf47",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7908",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144608",
+    "topicName": "Благоустройство",
+    "sourceName": "Комитет по благоустройству",
+    "title": "Оформление сада-трансформера на Синем мосту в 2027 году будет посвящено юбилею Павловска",
+    "url": "https://www.gov.spb.ru/gov/otrasl/blago/news/324480/",
+    "publishedAt": "2026-12-18T13:38:32Z"
+  },
+  {
+    "id": "6c8e20d2-db9a-50d3-b409-fa5cb017fe07",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7908",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144608",
+    "topicName": "Благоустройство",
+    "sourceName": "Комитет по благоустройству",
+    "title": "Награждены победители в ежегодном городском смотре-конкурсе на лучшее комплексное благоустройство территорий районов Санкт-Петербурга",
+    "url": "https://www.gov.spb.ru/gov/otrasl/blago/news/324440/",
+    "publishedAt": "2026-12-17T15:03:01Z"
+  },
+  {
+    "id": "b99855a2-e78c-5c83-bb0c-77a766516e6f",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7909",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144609",
+    "topicName": "Экономика",
+    "sourceName": "Комитет по экономической политике и стратегическому планированию",
+    "title": "В 2026 году партнерами ЕКП стали 127 организаций",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_econom/news/324450/",
+    "publishedAt": "2026-12-18T07:19:28Z"
+  },
+  {
+    "id": "683c4770-37ec-5ffc-bf6a-e4755f8fb25d",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7909",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144609",
+    "topicName": "Экономика",
+    "sourceName": "Комитет по экономической политике и стратегическому планированию",
+    "title": "Утвержден предельный объем средств на реализацию госпрограмм Санкт Петербурга на период 2028-2032 годов",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_econom/news/324227/",
+    "publishedAt": "2026-12-14T08:16:46Z"
+  },
+  {
+    "id": "900008e7-d0f5-5516-98a5-a0af9a2935f4",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7909",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144609",
+    "topicName": "Экономика",
+    "sourceName": "Комитет по экономической политике и стратегическому планированию",
+    "title": "Держателями ЕКП стали более 10 000 жителей Псковской области",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_econom/news/324106/",
+    "publishedAt": "2026-12-09T12:26:51Z"
+  },
+  {
+    "id": "8a2ff5a6-a95c-59ab-b8e0-722ac30b13a0",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7909",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144609",
+    "topicName": "Экономика",
+    "sourceName": "Комитет по экономической политике и стратегическому планированию",
+    "title": "«ЕКПшка» набирает популярность: выпущено 55 тысяч карт",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_econom/news/322975/",
+    "publishedAt": "2026-11-16T07:47:14Z"
+  },
+  {
+    "id": "f11b469a-d425-5449-82a2-9f1c8342436e",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7909",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144609",
+    "topicName": "Экономика",
+    "sourceName": "Комитет по экономической политике и стратегическому планированию",
+    "title": "Единая карта петербуржца выходит на лёд: эксклюзивный дизайн карты к 80-летию ХК СКА",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_econom/news/322567/",
+    "publishedAt": "2026-11-02T10:23:51Z"
+  },
+  {
+    "id": "c44f8899-02ac-5bb3-87f5-082b78198290",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7910",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144610",
+    "topicName": "Архитектура",
+    "sourceName": "Комитет по градостроительству и архитектуре",
+    "title": "Юные петербуржцы внесли свой вклад в праздничное оформление города",
+    "url": "https://www.gov.spb.ru/gov/otrasl/architecture/news/324859/",
+    "publishedAt": "2026-12-29T12:24:40Z"
+  },
+  {
+    "id": "4a35d095-aae8-5241-99d2-7cc7dcbc7c5d",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7910",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144610",
+    "topicName": "Архитектура",
+    "sourceName": "Комитет по градостроительству и архитектуре",
+    "title": "Состоялась торжественная церемония награждения победителей и призеров архитектурно-художественного конкурса «Ступени творчества»",
+    "url": "https://www.gov.spb.ru/gov/otrasl/architecture/news/324598/",
+    "publishedAt": "2026-12-22T14:41:21Z"
+  },
+  {
+    "id": "fc76ef7b-b82d-5919-9a71-b8dbac5af136",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7910",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144610",
+    "topicName": "Архитектура",
+    "sourceName": "Комитет по градостроительству и архитектуре",
+    "title": "Выставка, посвященная 60-летию традиционной палитры для окраски фасадов Санкт-Петербурга, открылась в Библиотеке Друзей Московского района",
+    "url": "https://www.gov.spb.ru/gov/otrasl/architecture/news/324484/",
+    "publishedAt": "2026-12-18T13:48:23Z"
+  },
+  {
+    "id": "f9f77122-9e53-5959-8db2-d04e0126f24e",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7910",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144610",
+    "topicName": "Архитектура",
+    "sourceName": "Комитет по градостроительству и архитектуре",
+    "title": "У Гостиного двора открылась выставка с детскими новогодними игрушками",
+    "url": "https://www.gov.spb.ru/gov/otrasl/architecture/news/324371/",
+    "publishedAt": "2026-12-16T12:40:16Z"
+  },
+  {
+    "id": "a3cc01cf-4e02-5274-b1e7-80f6e54653e3",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7910",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144610",
+    "topicName": "Архитектура",
+    "sourceName": "Комитет по градостроительству и архитектуре",
+    "title": "Жюри XI Межрегионального архитектурно-художественного конкурса «Ступени творчества» завершило свою работу",
+    "url": "https://www.gov.spb.ru/gov/otrasl/architecture/news/324281/",
+    "publishedAt": "2026-12-15T06:52:01Z"
+  },
+  {
+    "id": "c32a4137-04eb-5d91-a9a5-9ddac0d59e69",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7911",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144611",
+    "topicName": "Промышленность и торговля",
+    "sourceName": "Комитет по промышленной политике, инновациям и торговле",
+    "title": "До 1 млн рублей на участие в зарубежной выставке с индивидуальным стендом: открыт конкурс для петербургских предприятий",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_industrial_and_trade/news/323158/",
+    "publishedAt": "2026-11-19T08:23:10Z"
+  },
+  {
+    "id": "58875c8a-ba4c-57b6-aa34-4cf5848e7c57",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7911",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144611",
+    "topicName": "Промышленность и торговля",
+    "sourceName": "Комитет по промышленной политике, инновациям и торговле",
+    "title": "Новый стандарт промышленной инфраструктуры: в Петербурге открыт комплекс «ПРОМСТРАНСТВО»",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_industrial_and_trade/news/322898/",
+    "publishedAt": "2026-11-12T10:50:38Z"
+  },
+  {
+    "id": "7890738d-7813-562f-8bdc-ebf804290428",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7911",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144611",
+    "topicName": "Промышленность и торговля",
+    "sourceName": "Комитет по промышленной политике, инновациям и торговле",
+    "title": "Петербург готов поставлять продукты питания на рынок Китая",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_industrial_and_trade/news/322861/",
+    "publishedAt": "2026-11-11T11:31:23Z"
+  },
+  {
+    "id": "f53bba7d-2f93-55a4-93f2-93b6f4e8c142",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7911",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144611",
+    "topicName": "Промышленность и торговля",
+    "sourceName": "Комитет по промышленной политике, инновациям и торговле",
+    "title": "Субсидии субъектам деятельности в сфере промышленности Санкт-Петербурга в целях возмещения части затрат, связанных с уплатой лизинговых платежей за приобретаемое технологическое оборудование",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_industrial_and_trade/news/322643/",
+    "publishedAt": "2026-11-03T14:03:58Z"
+  },
+  {
+    "id": "ab8c8aa3-9d4d-568b-a749-9b7cd679cbbe",
+    "topicId": "f59034da-758c-4c12-adaa-b25d7c2d7911",
+    "sourceId": "ad0b6d02-fbd0-4b1f-ad17-fbcd46144611",
+    "topicName": "Промышленность и торговля",
+    "sourceName": "Комитет по промышленной политике, инновациям и торговле",
+    "title": "Санкт-Петербург представляет ведущие бренды индустрии красоты и передовые агротехнологии на выставках в Казахстане.",
+    "url": "https://www.gov.spb.ru/gov/otrasl/c_industrial_and_trade/news/322471/",
+    "publishedAt": "2026-10-29T13:16:43Z"
   }
 ]

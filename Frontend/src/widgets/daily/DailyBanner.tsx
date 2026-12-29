@@ -17,7 +17,7 @@ export function DailyBanner({ date, revision, onProfile }: Props) {
   function flip() { setNight(n => !n) }
   const sign = data?.horoscope?.zodiacSign
   return (
-    <section className={styles.banner} data-night={night} aria-label="Развлечения дня"
+    <section className={styles.banner} data-night={night} aria-label="Установка дня и гороскоп"
       onTouchStart={e => {
         const point = e.touches[0]
         start.current = point ? { x: point.clientX, y: point.clientY } : null
@@ -52,6 +52,10 @@ export function DailyBanner({ date, revision, onProfile }: Props) {
           {loading && <p role="status">{data ? 'Обновляем…' : 'Загружаем прогноз и установку…'}</p>}
           {error != null && <p role="alert">{errorText(error)} <button onClick={reload}>Повторить</button></p>}
         </div>
+        {night && data && <div className={styles.installation}>
+          <h3>Установка дня · {data.installation.name}</h3>
+          <p>{data.installation.description}</p>
+        </div>}
         <small>Для развлечения</small>
       </div>
       <div className={styles.arrows}>
