@@ -1,0 +1,85 @@
+.banner {
+  --ink: #2a362c;
+  --sky: #fff0c9;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  color: var(--ink);
+  background: var(--sky);
+  transition: background-color .25s ease;
+  &[data-night=true] { --ink: #f7f6ed; --sky: #021931; }
+  img {
+    z-index: -1;
+    position: absolute;
+    height: 100%;
+    width: 68%;
+    object-fit: cover;
+    object-position: 70% 31%;
+    right: 0;
+    mask-image: linear-gradient(90deg, transparent 12%, #000 52%);
+    animation: landscape .28s var(--ease-out);
+  }
+  :focus-visible { outline-color: var(--ink); }
+}
+.body {
+  padding: 26px 0 24px 28px;
+  width: 51%;
+  min-height: 258px;
+  display: grid;
+  align-content: space-between;
+  gap: 18px;
+  small { font-size: 12px; font-weight: 650; }
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  button {
+    white-space: nowrap;
+    border-radius: 10px;
+    font-size: 13px;
+    min-height: 36px;
+    padding: 6px 11px;
+    gap: 6px;
+  }
+  [aria-pressed=true] {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    background: var(--ink);
+    color: var(--sky);
+  }
+}
+.copy {
+  animation: reveal .25s var(--ease-out);
+  h2 { font-size: clamp(24px, 2vw, 29px); }
+  p { margin-top: 8px; line-height: 1.6; font-weight: 600; }
+  button { text-decoration: underline; text-underline-offset: 4px; min-height: 40px; }
+}
+.arrows {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  gap: 8px;
+  button { color: #173c36; background: #fffffff2; }
+}
+@keyframes reveal { from { opacity: 0; transform: translateY(6px); } }
+@keyframes landscape { from { opacity: .35; transform: scale(1.035); } }
+@media (hover: hover) {
+  .arrows button:hover { transform: translateY(-2px); background: white; }
+  .tabs button[aria-pressed=false]:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+}
+@media (max-width: 700px) {
+  .banner {
+    border-radius: 18px;
+    padding-bottom: 178px;
+    img {
+      width: 100%;
+      height: 222px;
+      bottom: 0;
+      mask-image: linear-gradient(transparent, #000 32%);
+    }
+  }
+  .tabs button { font-size: 12px; padding-inline: 8px; }
+  .body { width: 100%; padding: 18px 18px 4px; min-height: 0; gap: 14px; }
+}

@@ -1,0 +1,18 @@
+.form {
+  display: grid;
+  gap: 18px;
+  animation: enter 220ms var(--ease-out);
+  h1 { margin-bottom: 6px; }
+  label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; }
+  small { font-size: 13px; font-weight: 500; }
+  > button[type=submit] { min-height: 48px; font-size: 16px; }
+  .row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; justify-content: space-between; }
+  .option { display: flex; align-items: center; min-height: 38px; cursor: pointer; }
+  input[type=checkbox] { margin: 0 4px 0 0; width: 18px; height: 18px; flex-shrink: 0; }
+}
+.topics { display: grid; gap: 6px; }
+.topics .option {
+  padding: 14px; border-radius: 12px; background: var(--soft);
+  &:has(:checked) { background: var(--tint); color: var(--accent); }
+}
+@keyframes enter { from { opacity: .4; transform: translateY(6px); } }

@@ -1,0 +1,166 @@
+@use './tile';
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  padding: 20px 16px;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 50% 12%, color-mix(in srgb, var(--tint) 82%, transparent), transparent 64%),
+    var(--soft);
+  perspective: 900px;
+}
+
+.closed {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+
+.back {
+  display: block;
+  width: min(100%, 190px);
+  height: auto;
+  aspect-ratio: 300 / 480;
+  object-fit: cover;
+  border-radius: 14px;
+  transform: rotate(-2.5deg);
+  box-shadow:
+    0 20px 34px -20px color-mix(in srgb, var(--text) 48%, transparent),
+    0 8px 16px -10px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.backBusy {
+  animation: sway 230ms ease-in-out infinite alternate;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  animation: openCard 240ms var(--ease-out) both;
+  transform-origin: 50% 72%;
+}
+
+.cardFrame {
+  width: min(100%, 196px);
+  aspect-ratio: 300 / 480;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow:
+    0 22px 36px -22px color-mix(in srgb, var(--text) 52%, transparent),
+    0 8px 18px -12px color-mix(in srgb, var(--accent) 35%, transparent);
+  transform: rotate(1.2deg);
+  transition: transform 220ms var(--ease-out);
+}
+
+.cardImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.imageFallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  padding: 16px;
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--tint) 90%, transparent), var(--soft));
+  color: var(--text);
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.meaning {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.pending {
+  position: absolute;
+  inset-inline: 16px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  animation: fadeUp 200ms var(--ease-out) both;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .result:hover .cardFrame {
+    transform: rotate(0deg) translateY(-2px);
+  }
+}
+
+@keyframes openCard {
+  from {
+    opacity: 0;
+    transform: translateY(8px) rotateY(-10deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-4deg) translateY(0);
+  }
+  to {
+    transform: rotate(-1deg) translateY(-4px);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
